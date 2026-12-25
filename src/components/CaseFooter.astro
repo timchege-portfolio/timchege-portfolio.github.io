@@ -1,0 +1,60 @@
+---
+// Contact prompt and previous/next buttons at the end of a case study.
+// Previous and next come from the project order in src/data/site.ts.
+import Button from './Button.astro';
+import ContactButtons from './ContactButtons.astro';
+import { links, projects, type ProjectHref } from '../data/site';
+
+interface Props {
+  current: ProjectHref;
+  top?: string;
+  navGap?: string;
+}
+const { current, top = '160px', navGap = '160px' } = Astro.props;
+const index = projects.findIndex((project) => project.href === current);
+const previous = projects[index - 1];
+const next = projects[index + 1];
+---
+
+<section style={`padding-top: ${top}`}>
+  <h2>Do you have questions about this project? Or would you like to be mentored, or to mentor me? Please get in touch.</h2>
+  <ContactButtons />
+  <nav aria-label="More projects" style={`margin-top: ${navGap}`} class:list={{ single: !previous }}>
+    {previous && <Button variant="outline" href={previous.href} arrow="back">Previous project</Button>}
+    {
+      next ? (
+        <Button variant="outline" href={next.href} arrow="forward">Next project</Button>
+      ) : (
+        <Button variant="solid" href={links.industrialDesign}>Industrial Design projects</Button>
+      )
+    }
+  </nav>
+</section>
+
+<style>
+  section {
+    width: var(--column-text);
+    margin: 0 auto;
+    padding-bottom: clamp(96px, 20.84cqw, 300px);
+  }
+
+  h2 {
+    margin: 0 0 40px;
+    max-width: 1000px;
+    font-size: clamp(24px, 2.0834cqw, 30px);
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  nav {
+    max-width: 1080px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+  }
+
+  .single {
+    justify-content: flex-end;
+  }
+</style>

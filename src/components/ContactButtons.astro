@@ -1,0 +1,17 @@
+---
+import Button from './Button.astro';
+import { links } from '../data/site';
+---
+
+<div>
+  <Button variant="solid" href={links.email}>Email me</Button>
+  <Button variant="outline" href={links.linkedin}>Connect on LinkedIn</Button>
+</div>
+
+<style>
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 30px;
+  }
+</style>

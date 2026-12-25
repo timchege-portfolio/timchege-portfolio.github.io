@@ -1,0 +1,77 @@
+---
+// A case study image with rounded corners, a soft shadow and an optional caption.
+// Use `untouched` for Microsoft product screenshots: their usage policy allows
+// resizing only, so the original file is served as it is, square corners included.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  ratio: string;
+  caption?: string;
+  shadow?: 'soft' | 'medium' | 'wide';
+  /** Set when two images share a row, so browsers pick a smaller file. */
+  half?: boolean;
+  untouched?: boolean;
+}
+const { src, alt, ratio, caption, shadow = 'soft', half, untouched } = Astro.props;
+const sizes = half
+  ? '(min-width: 1440px) 620px, (min-width: 821px) 43vw, 89vw'
+  : '(min-width: 1440px) 1280px, 89vw';
+---
+
+<div class="shot">
+  {
+    untouched ? (
+      <img class={shadow} src={src.src} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" style={`aspect-ratio: ${ratio}`} />
+    ) : (
+      <Image
+        class:list={['rounded', shadow]}
+        src={src}
+        alt={alt}
+        widths={half ? [480, 720, 960, 1432] : [640, 960, 1280, 1920, 2560]}
+        sizes={sizes}
+        quality={85}
+        style={`aspect-ratio: ${ratio}`}
+      />
+    )
+  }
+  {caption && <p>{caption}</p>}
+</div>
+
+<style>
+  .shot {
+    min-width: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .rounded {
+    object-fit: cover;
+    border-radius: var(--radius-image);
+  }
+
+  .soft {
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.05);
+  }
+
+  .medium {
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.07);
+  }
+
+  .wide {
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.07);
+  }
+
+  p {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--caption);
+  }
+</style>

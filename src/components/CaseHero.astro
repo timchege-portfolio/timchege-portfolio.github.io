@@ -1,0 +1,108 @@
+---
+// Title, role, services and lead image at the top of a case study.
+// Pass an image, or put custom content in the slot (see the Companions page).
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Lines from './Lines.astro';
+
+interface Props {
+  title: string;
+  role: string;
+  company: string;
+  years: string;
+  services: string[];
+  /** Width of the text column on desktop. */
+  textWidth: string;
+  /** Space between the role and the services on desktop. */
+  servicesGap: string;
+  image?: { src: ImageMetadata; alt: string; width: string; ratio: string; top?: string; rounded?: boolean };
+}
+const { title, role, company, years, services, textWidth, servicesGap, image } = Astro.props;
+---
+
+<section class="column">
+  <h1>{title}</h1>
+  <div class="hero" style={`--text-width: ${textWidth}; --services-gap: ${servicesGap}`}>
+    <div class="text">
+      <p>{role}<br /><strong>{company}</strong><br />{years}</p>
+      <p class="services"><Lines of={services} /></p>
+    </div>
+    {
+      image && (
+        <Image
+          class:list={['shot', { rounded: image.rounded }]}
+          src={image.src}
+          alt={image.alt}
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
+          widths={[480, 720, 960, 1440, 1920]}
+          sizes="(min-width: 1440px) 970px, (min-width: 821px) 67vw, 89vw"
+          quality={90}
+          style={`--shot-width: ${image.width}; --shot-top: ${image.top ?? '0px'}; aspect-ratio: ${image.ratio}`}
+        />
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  section {
+    padding-top: clamp(24px, 6.25cqw, 90px);
+  }
+
+  h1 {
+    margin: 0 0 32px;
+    font-size: clamp(32px, 2.778cqw, 40px);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .hero {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .text {
+    flex: none;
+    width: var(--text-width);
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .services {
+    margin-top: var(--services-gap);
+  }
+
+  .shot {
+    flex: none;
+    width: var(--shot-width);
+    height: auto;
+    margin-top: var(--shot-top);
+    display: block;
+  }
+
+  .rounded {
+    border-radius: var(--radius-image);
+  }
+
+  @container page (max-width: 820px) {
+    .hero {
+      flex-direction: column;
+    }
+
+    .text {
+      width: 100%;
+    }
+
+    .services {
+      margin-top: 28px;
+    }
+
+    .shot {
+      width: 100%;
+      margin-top: 32px;
+    }
+  }
+</style>

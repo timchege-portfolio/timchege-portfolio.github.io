@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+import { links, projects } from '../data/site';
+---
+
+<footer>
+  <div class="inner">
+    <a href="/" aria-label="Tim Chege, home"><Logo color="#303030" /></a>
+    <div class="group">
+      <p><a href="/" class="link">Projects</a></p>
+      {projects.map((project) => <a href={project.href} class="link item">{project.name}</a>)}
+    </div>
+    <div class="group">
+      <p>Downloads</p>
+      <a href={links.resume} class="link item">Résumé (1 page CV)</a>
+      <a href={links.industrialDesign} class="link item">Industrial Design Portfolio</a>
+    </div>
+    <div class="group">
+      <p>Contacts</p>
+      <a href={links.email} class="link item">Email</a>
+      <a href={links.linkedin} class="link item">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--panel);
+  }
+
+  .inner {
+    width: var(--column-text);
+    margin: 0 auto;
+    min-height: 328px;
+    box-sizing: border-box;
+    padding: 80px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 40px clamp(32px, 8.334cqw, 120px);
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+
+  .item {
+    font-size: 12px;
+    line-height: 15px;
+  }
+</style>

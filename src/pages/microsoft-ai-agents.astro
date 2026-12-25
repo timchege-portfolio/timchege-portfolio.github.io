@@ -1,0 +1,161 @@
+---
+import Page from '../layouts/Page.astro';
+import CaseFooter from '../components/CaseFooter.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseSection from '../components/CaseSection.astro';
+import Credits from '../components/Credits.astro';
+import ProjectOutcome from '../components/ProjectOutcome.astro';
+import Shot from '../components/Shot.astro';
+import Stat from '../components/Stat.astro';
+import StatIntro from '../components/StatIntro.astro';
+import progressImage from '../assets/images/ag-progress.png';
+import runningImage from '../assets/images/ag-running.png';
+import completeImage from '../assets/images/ag-complete.png';
+import storeImage from '../assets/images/ag-store.png';
+
+const timeline = [
+  { date: 'April 2026', text: 'Agents on the taskbar arrive in a Windows 11 update' },
+  { date: 'September 2026', text: 'Microsoft introduces Autopilot, previously called Scout' },
+  { date: 'November 2026', text: 'Autopilot starts rolling out to Frontier customers at Microsoft Ignite' },
+];
+---
+
+<Page
+  title="Microsoft AI Agents and Autopilots case study | Tim Chege"
+  description="Helping people find, add and keep track of AI agents, from the Windows taskbar to Copilot and Autopilot."
+>
+  <CaseHero
+    title="Microsoft AI Agents and Autopilots"
+    role="Senior Product Designer"
+    company="Microsoft"
+    years="2025 - 2026"
+    services={['Design Leadership', 'AI Agents', 'UI Design', 'Prototyping']}
+    textWidth="25%"
+    servicesGap="clamp(28px, 22.94cqw, 330px)"
+    image={{
+      src: progressImage,
+      alt: 'Windows 11 desktop with a taskbar card showing the Researcher agent working through a report on retail trends',
+      width: '75%',
+      ratio: '1432 / 805',
+      rounded: true,
+    }}
+  />
+
+  <StatIntro statement="Helping people find, add and keep track of AI agents, from the Windows taskbar to Copilot and Autopilot.">
+    <Stat value="1 billion" label="People use Windows 11, where agents on the taskbar shipped in 2026" size="clamp(56px, 7.22cqw, 104px)" />
+  </StatIntro>
+
+  <ProjectOutcome
+    problem={[
+      'Lack of visibility into the status of multiple tasks running on AI agents.',
+      'Users also confused agents with apps and weren’t clear on what agents do.',
+    ]}
+    role={[
+      'Led the design workstream with 3 designers, alongside over 10 engineers, to design the agents UI for the Windows taskbar.',
+      'Designed and built working prototypes for finding and installing agents, and for acquiring Autopilots.',
+    ]}
+    result={[
+      'Agents on the taskbar shipped in Windows 11 in mid-2026.',
+      'Autopilot began rolling out to customers at Microsoft Ignite in November 2026.',
+    ]}
+  />
+
+  <CaseSection
+    title="Agents on the Taskbar"
+    lines={['Design Leadership', 'UI Design']}
+    linesBold
+    body="Some agent tasks run for a while in the background. The taskbar now shows that work as it happens. Hover over the icon for live progress, carry on with something else, and get a notification when the result is ready to review. Researcher in Microsoft 365 Copilot was the first agent to support it, and other apps can add their own."
+    maxWidth="640px"
+  >
+    <div class="split">
+      <Shot
+        src={runningImage}
+        alt="A card above the taskbar shows Researcher beginning its research"
+        ratio="1432 / 805"
+        shadow="medium"
+        caption="In progress: hover for live status"
+        half
+      />
+      <Shot
+        src={completeImage}
+        alt="A Windows notification says the Researcher task is complete, with buttons to be reminded later or to review it"
+        ratio="1432 / 805"
+        shadow="medium"
+        caption="Complete: a notification to review the result"
+        half
+      />
+    </div>
+  </CaseSection>
+
+  <CaseSection
+    title="Agent Store"
+    lines={['Prototyping', 'Product Design']}
+    linesBold
+    body="Working prototypes explored how people browse agents in Copilot, understand what each one does, and add the right one. The Agent Store has since become part of the Plugins page, where agents sit alongside skills and connectors."
+    maxWidth="640px"
+  >
+    <Shot
+      src={storeImage}
+      alt="The Plugins page in Microsoft Copilot, listing added agents and more to discover"
+      ratio="1272 / 750"
+      shadow="medium"
+      caption="The Agent Store today, now called Plugins"
+      untouched
+    />
+  </CaseSection>
+
+  <CaseSection
+    title="Autopilots"
+    lines={['Prototyping', 'AI Agents']}
+    linesBold
+    body="Autopilot is a personal agent that keeps working after you step away. It has its own identity, memory and tools, follows up on conversations, runs recurring work, and checks in before key actions. The prototypes covered how people acquire one."
+    maxWidth="640px"
+  >
+    <div class="timeline three">
+      {
+        timeline.map(({ date, text }) => (
+          <div>
+            <p class="date">{date}</p>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </CaseSection>
+
+  <Credits>
+    Taskbar screenshots from <a href="https://github.com/MicrosoftDocs/learn/tree/main/learn-pr/device-partner-university/cloud-powered-experiences-windows-11-pro" class="inline-link">Microsoft Learn</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="inline-link">CC BY 4.0</a>. Plugins screenshot from <a href="https://learn.microsoft.com/en-us/copilot/manage/copilot-agent-store" class="inline-link">Microsoft Learn</a>. Used with permission from Microsoft.
+  </Credits>
+
+  <CaseFooter current="/microsoft-ai-agents" />
+</Page>
+
+<style>
+  .split {
+    display: flex;
+    gap: 40px;
+  }
+
+  .split > :global(*) {
+    flex: 1 1 0;
+  }
+
+  .timeline {
+    border-top: 2px solid var(--ink);
+    padding-top: 30px;
+    gap: 30px 60px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .date {
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  @container page (max-width: 820px) {
+    .split {
+      flex-direction: column;
+    }
+  }
+</style>

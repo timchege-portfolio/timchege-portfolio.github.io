@@ -1,0 +1,80 @@
+---
+// Project card with a full-bleed photo behind the text.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import Lines from './Lines.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  role: string;
+  company: string;
+  years: string;
+  services: string[];
+  cta: string;
+  image: ImageMetadata;
+  alt: string;
+}
+const { href, title, role, company, years, services, cta, image, alt } = Astro.props;
+---
+
+<a href={href} class="card">
+  <Image class="photo" src={image} alt={alt} widths={[960, 1280, 2048]} sizes="(min-width: 1440px) 1280px, max(89vw, 1280px)" quality={85} />
+  <div class="copy">
+    <h2>{title}</h2>
+    <p>{role}, <strong>{company}</strong><br />{years}</p>
+    <p class="services"><Lines of={services} /></p>
+    <Button variant="small">{cta}</Button>
+  </div>
+</a>
+
+<style>
+  .card {
+    position: relative;
+    height: 500px;
+    box-sizing: border-box;
+    padding: 90px 7.03% 0;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: #2b2722;
+    color: var(--paper-warm);
+    --button-color: var(--paper-warm);
+    display: block;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 33% center;
+  }
+
+  .copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 700;
+  }
+
+  .services {
+    margin: 34px 0 35px;
+  }
+
+  @container page (max-width: 620px) {
+    .card {
+      padding: 48px 24px;
+      height: auto;
+    }
+  }
+</style>

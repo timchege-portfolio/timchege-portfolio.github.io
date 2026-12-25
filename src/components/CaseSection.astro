@@ -1,0 +1,41 @@
+---
+// A titled case study section. The heading block is indented; whatever goes in
+// the slot sits below it at full width.
+import IndentedText from './IndentedText.astro';
+import Lines from './Lines.astro';
+
+interface Props {
+  title: string;
+  /** Short lines under the title, such as the disciplines involved. */
+  lines?: string[];
+  linesBold?: boolean;
+  body?: string;
+  maxWidth?: string;
+}
+const { title, lines, linesBold, body, maxWidth } = Astro.props;
+---
+
+<section class="column">
+  <div class="top">
+    <IndentedText as="div" maxWidth={maxWidth}>
+      <h2 class="heading">{title}</h2>
+      {lines && <p class:list={['body', { bold: linesBold }]}><Lines of={lines} /></p>}
+      {body && <p class="body">{body}</p>}
+    </IndentedText>
+  </div>
+  <slot />
+</section>
+
+<style>
+  section {
+    padding-top: 120px;
+  }
+
+  .top {
+    margin-bottom: 40px;
+  }
+
+  .bold {
+    font-weight: 600;
+  }
+</style>

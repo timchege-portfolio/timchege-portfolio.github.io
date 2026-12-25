@@ -1,0 +1,39 @@
+---
+// Big numbers beside a one-sentence summary. Put <Stat> elements in the slot.
+interface Props {
+  statement: string;
+  maxWidth?: string;
+  gap?: string;
+}
+const { statement, maxWidth = '1280px', gap = 'clamp(40px, 6.95cqw, 100px)' } = Astro.props;
+---
+
+<section style={`width: min(${maxWidth}, 88.889%); column-gap: ${gap}`}>
+  <div class="stats"><slot /></div>
+  <p class="statement">{statement}</p>
+</section>
+
+<style>
+  section {
+    margin: 0 auto;
+    padding-top: clamp(64px, 9.73cqw, 140px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 40px;
+  }
+
+  .stats {
+    flex: 0 1 auto;
+    max-width: 100%;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .statement {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+</style>

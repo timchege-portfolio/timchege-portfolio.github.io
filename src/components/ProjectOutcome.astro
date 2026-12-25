@@ -1,0 +1,32 @@
+---
+// The Problem / Role / Result columns.
+interface Props {
+  problem: string[];
+  role: string[];
+  result: string[];
+}
+const { problem, role, result } = Astro.props;
+const columns = [
+  { title: 'Problem', paragraphs: problem },
+  { title: 'Role', paragraphs: role },
+  { title: 'Result', paragraphs: result },
+];
+---
+
+<section class="column three">
+  {
+    columns.map(({ title, paragraphs }) => (
+      <div>
+        <h2 class="heading">{title}</h2>
+        {paragraphs.map((text) => <p class="body">{text}</p>)}
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  section {
+    padding-top: 120px;
+    gap: 40px 60px;
+  }
+</style>

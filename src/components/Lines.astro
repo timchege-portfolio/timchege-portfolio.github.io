@@ -1,0 +1,9 @@
+---
+// Prints short lines of text separated by line breaks.
+interface Props {
+  of: readonly string[];
+}
+const { of } = Astro.props;
+---
+
+{of.map((line, i) => (<>{i > 0 && <br />}{line}</>))}

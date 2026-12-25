@@ -1,0 +1,24 @@
+---
+// A block of text pushed in from the left on desktop, flush on small screens.
+interface Props {
+  as?: 'p' | 'div';
+  indent?: string;
+  maxWidth?: string;
+  class?: string;
+}
+const { as: Tag = 'p', indent = '43.75%', maxWidth = 'none', class: className } = Astro.props;
+---
+
+<Tag class:list={['indented', className]} style={`--indent: ${indent}; max-width: ${maxWidth}`}><slot /></Tag>
+
+<style>
+  .indented {
+    margin-left: var(--indent);
+  }
+
+  @container page (max-width: 820px) {
+    .indented {
+      margin-left: 0;
+    }
+  }
+</style>

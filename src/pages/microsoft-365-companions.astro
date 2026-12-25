@@ -1,0 +1,165 @@
+---
+import Page from '../layouts/Page.astro';
+import CaseFooter from '../components/CaseFooter.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseSection from '../components/CaseSection.astro';
+import Credits from '../components/Credits.astro';
+import ProjectOutcome from '../components/ProjectOutcome.astro';
+import ScreenshotSlot from '../components/ScreenshotSlot.astro';
+import Stat from '../components/Stat.astro';
+import StatIntro from '../components/StatIntro.astro';
+import taskbarImage from '../assets/images/co-taskbar.jpg';
+
+// To swap a placeholder for a real screenshot, add people.png, files.png or
+// calendar.png to src/assets/images/companions/ and update the alt text here.
+const apps = [
+  {
+    slot: 'people',
+    title: 'People',
+    text: 'Search by name, role, project or skill. See who someone works with and whether they’re free, then email or call them.',
+    placeholder: 'People companion screenshot',
+    alt: 'The People companion app',
+  },
+  {
+    slot: 'files',
+    title: 'Files',
+    text: 'Open recent files, or search by name or content. Filter by person or type, preview without opening, and share a link.',
+    placeholder: 'Files companion screenshot',
+    alt: 'The Files companion app',
+  },
+  {
+    slot: 'calendar',
+    title: 'Calendar',
+    text: 'See the day or the agenda ahead. Search by organiser, attendee or title, and join a meeting in one click.',
+    placeholder: 'Calendar companion screenshot',
+    alt: 'The Calendar companion app',
+  },
+] as const;
+---
+
+<Page
+  title="Microsoft 365 Companions case study | Tim Chege"
+  description="Three Windows 11 taskbar apps that let people look up a colleague, find a file or join a meeting without breaking their focus."
+>
+  <CaseHero
+    title="Microsoft 365 Companions"
+    role="Senior Product Designer"
+    company="Microsoft"
+    years="2023 - 2026"
+    services={['Design Leadership', 'Product Design', 'Onboarding UX', 'Design System']}
+    textWidth="25%"
+    servicesGap="clamp(28px, 22.94cqw, 330px)"
+  >
+    <div class="panel">
+      <p>People<br />Files<br />Calendar</p>
+      <div class="taskbar">
+        {/* Microsoft screenshot: resize only, never crop, round or recolour. */}
+        <img
+          src={taskbarImage.src}
+          width={taskbarImage.width}
+          height={taskbarImage.height}
+          alt="The Windows 11 taskbar with the People, Files and Calendar companion icons highlighted"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </CaseHero>
+
+  <StatIntro statement="Three Windows 11 taskbar apps that let people look up a colleague, find a file or join a meeting without breaking their focus.">
+    <Stat value="450 million+" label="Microsoft 365 users, shipped in October 2025" size="clamp(56px, 6.11cqw, 88px)" />
+    <Stat value="10%+" label="Increase in Calendar Companion adoption and retention rates" size="clamp(56px, 6.11cqw, 88px)" />
+  </StatIntro>
+
+  <ProjectOutcome
+    problem={[
+      'Finding a colleague, file, or meeting meant switching between apps.',
+      'Checking or joining meetings meant leaving current tasks.',
+    ]}
+    role={[
+      '2023 - 2025: worked in a cross-functional team to ship the People, Files, and Calendar apps. Designed onboarding experiences and the design system.',
+      '2025 - 2026: led the Calendar Companion workstream with 2 designers, alongside 2 product managers and over 10 engineers, on UI polish and onboarding UX.',
+    ]}
+    result={[
+      'Shipped in October 2025 to over 450 million Microsoft 365 users.',
+      'Increased Calendar Companion adoption and retention rates by over 10%.',
+    ]}
+  />
+
+  <CaseSection
+    title="The Apps"
+    body="Each app opened from the taskbar and drew on Microsoft Graph, so the right people, files and meetings were ready as soon as it opened."
+    maxWidth="640px"
+  >
+    <div class="apps three">
+      {
+        apps.map(({ slot, title, text, placeholder, alt }) => (
+          <div>
+            <ScreenshotSlot name={slot} label={placeholder} alt={alt} />
+            <h3>{title}</h3>
+            <p class="body">{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </CaseSection>
+
+  <Credits>
+    Taskbar screenshot from <a href="https://learn.microsoft.com/en-us/microsoft-365-apps/companions/overview" class="inline-link">Microsoft Learn</a>. Used with permission from Microsoft.
+  </Credits>
+
+  <CaseFooter current="/microsoft-365-companions" />
+</Page>
+
+<style>
+  .panel {
+    flex: none;
+    width: 75%;
+    box-sizing: border-box;
+    min-height: clamp(320px, 37.5cqw, 540px);
+    padding: clamp(28px, 4.17cqw, 60px);
+    border-radius: var(--radius-image);
+    background: var(--bg-pink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .panel p {
+    font-size: clamp(40px, 5.56cqw, 80px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .taskbar {
+    background: var(--paper);
+    padding: 12px;
+    border-radius: var(--radius-image);
+  }
+
+  .taskbar img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1400 / 96;
+  }
+
+  .apps {
+    gap: 60px 40px;
+  }
+
+  h3 {
+    margin: 24px 0 8px;
+    font-size: 24px;
+    line-height: 36px;
+    font-weight: 700;
+  }
+
+  @container page (max-width: 820px) {
+    .panel {
+      width: 100%;
+      margin: 32px 0 0;
+    }
+  }
+</style>

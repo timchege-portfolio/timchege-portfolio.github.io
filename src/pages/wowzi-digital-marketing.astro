@@ -1,0 +1,34 @@
+---
+import Page from '../layouts/Page.astro';
+import CaseFooter from '../components/CaseFooter.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseSection from '../components/CaseSection.astro';
+import CaseSummary from '../components/CaseSummary.astro';
+import Shot from '../components/Shot.astro';
+import laptopImage from '../assets/images/wz-macbook.webp';
+import siteImage from '../assets/images/wz-site.webp';
+---
+
+<Page
+  title="Wowzi Digital Marketing case study | Tim Chege"
+  description="Wowzi is an end-to-end influencer marketing platform connecting social media users with agencies & brands."
+>
+  <CaseHero
+    title="Wowzi Digital Marketing"
+    role="UI Design Consultant"
+    company="Wowzi"
+    years="2019"
+    services={['Visual Design']}
+    textWidth="21.484%"
+    servicesGap="clamp(28px, 23.42cqw, 337px)"
+    image={{ src: laptopImage, alt: 'Wowzi marketing website on a laptop', width: '75%', ratio: '960 / 624' }}
+  />
+
+  <CaseSummary maxWidth="650px">Wowzi is an end-to-end influencer marketing platform connecting social media users with agencies &amp; brands.</CaseSummary>
+
+  <CaseSection title="Visual Design" lines={['UX & UI Design', 'Front-End Development']}>
+    <Shot src={siteImage} alt="Wowzi marketing website page designs" ratio="1280 / 700" />
+  </CaseSection>
+
+  <CaseFooter current="/wowzi-digital-marketing" />
+</Page>

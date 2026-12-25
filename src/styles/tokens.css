@@ -1,0 +1,32 @@
+:root {
+  /* Colour */
+  --ink: #202020;
+  --ink-soft: #303030;
+  --ink-muted: rgba(48, 48, 48, 0.5);
+  --caption: #595959;
+  --paper: #ffffff;
+  --paper-warm: #fefefe;
+  --panel: #f0f0f0;
+  --peach: #ff8c66;
+  --pink: #ff66a6;
+
+  /* Card and panel backgrounds */
+  --bg-dark: radial-gradient(100% 330.489% at 100% 100%, #3a2829 0%, #202020 100%);
+  --bg-pink: radial-gradient(100% 330.489% at 100% 100%, rgba(255, 102, 166, 0.1) 0%, rgba(255, 102, 166, 0.35) 100%);
+  --bg-peach: radial-gradient(100% 330.489% at 100% 100%, rgba(255, 140, 102, 0.25) 0%, rgba(255, 140, 102, 0.75) 100%);
+  --bg-stone: radial-gradient(100% 333.867% at 100% 100%, rgba(163, 160, 143, 0.25) 0%, rgba(163, 160, 143, 0.1) 100%);
+  --bg-stone-half: radial-gradient(237.654% 233.275% at 100% 82.8889%, rgba(163, 160, 143, 0.2) 0%, rgba(163, 160, 143, 0.08) 100%);
+
+  /* Type */
+  --font-text: Poppins, sans-serif;
+  --font-number: Inter, sans-serif;
+
+  /* Column widths */
+  --column: min(1280px, 88.889%);
+  --column-text: min(1120px, 88.889%);
+
+  /* Shape */
+  --radius-card: 40px;
+  --radius-image: 10px;
+  --radius-button: 4px;
+}

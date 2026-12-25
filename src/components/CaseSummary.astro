@@ -1,0 +1,19 @@
+---
+// The one-sentence project summary on case studies without big numbers.
+import IndentedText from './IndentedText.astro';
+
+interface Props {
+  maxWidth: string;
+}
+const { maxWidth } = Astro.props;
+---
+
+<section class="column">
+  <IndentedText class="statement" indent="29.6875%" maxWidth={maxWidth}><slot /></IndentedText>
+</section>
+
+<style>
+  section {
+    padding: clamp(64px, 8.75cqw, 126px) 0 16px;
+  }
+</style>

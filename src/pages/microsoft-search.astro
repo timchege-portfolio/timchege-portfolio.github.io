@@ -1,0 +1,60 @@
+---
+import Page from '../layouts/Page.astro';
+import CaseFooter from '../components/CaseFooter.astro';
+import CaseHero from '../components/CaseHero.astro';
+import IndentedText from '../components/IndentedText.astro';
+import Shot from '../components/Shot.astro';
+import studioImage from '../assets/images/ms-studio.webp';
+import wideImage from '../assets/images/ms-wide.webp';
+---
+
+<Page
+  title="Microsoft Search case study | Tim Chege"
+  description="Microsoft Search empowers people to find the information they need by unlocking knowledge and expertise."
+>
+  <CaseHero
+    title="Microsoft Search"
+    role="UX Designer"
+    company="Microsoft"
+    years="2021 - 2023"
+    services={['Product Vision', 'UX Research', 'UI Visual Design', 'Usability Testing']}
+    textWidth="21.484%"
+    servicesGap="clamp(28px, 28.49cqw, 410px)"
+    image={{
+      src: studioImage,
+      alt: 'Microsoft Search results open in PowerPoint Online on a desktop monitor',
+      width: '76.172%',
+      ratio: '975 / 881.5',
+      top: '60px',
+    }}
+  />
+
+  <section class="column summary">
+    <IndentedText class="statement" indent="24.22%" maxWidth="850px">Microsoft Search empowers people to find the information they need by unlocking knowledge and expertise. Integrated within Microsoft 365, it works across all of an organisation's data and platforms to deliver highly relevant results that meet the users' search intent.</IndentedText>
+  </section>
+
+  <section class="column detail">
+    <IndentedText class="body" indent="31.25%" maxWidth="640px">Collaborating within cross-functional teams, and with partners, to create products that deliver value to users, customers, and our organisation. We utilise user-centred design methods including user research, wireframing, visual design, and usability testing, to meet the users' needs and achieve the product vision for Search within Office 365 products.</IndentedText>
+  </section>
+
+  <section class="column">
+    <Shot
+      src={wideImage}
+      alt="Three colleagues talking at a desk, with code on the monitors behind them"
+      ratio="1280 / 650"
+      shadow="wide"
+    />
+  </section>
+
+  <CaseFooter current="/microsoft-search" top="260px" navGap="120px" />
+</Page>
+
+<style>
+  .summary {
+    padding-top: clamp(64px, 7.2cqw, 103.5px);
+  }
+
+  .detail {
+    padding: clamp(48px, 8.34cqw, 120px) 0 clamp(64px, 9.73cqw, 140px);
+  }
+</style>

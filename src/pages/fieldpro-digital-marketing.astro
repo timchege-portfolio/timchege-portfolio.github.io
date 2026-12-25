@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro';
+import CaseFooter from '../components/CaseFooter.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseSection from '../components/CaseSection.astro';
+import CaseSummary from '../components/CaseSummary.astro';
+import Shot from '../components/Shot.astro';
+import laptopImage from '../assets/images/fp-macbook.webp';
+import siteImage from '../assets/images/fp-site.webp';
+import seoImage from '../assets/images/fp-seo.webp';
+---
+
+<Page
+  title="FieldPro Digital Marketing case study | Tim Chege"
+  description="Digital strategy, visual design and front-end development for the FieldPro marketing website."
+>
+  <CaseHero
+    title="FieldPro Digital Marketing"
+    role="Product Design Lead"
+    company="Optimetriks"
+    years="2019 - 2021"
+    services={['Digital Strategy', 'Visual Design', 'Front-End Development']}
+    textWidth="21.484%"
+    servicesGap="clamp(28px, 23.63cqw, 340px)"
+    image={{ src: laptopImage, alt: 'FieldPro marketing website on a laptop', width: '75%', ratio: '960 / 624' }}
+  />
+
+  <CaseSummary maxWidth="750px">FieldPro is an enterprise solution that helps businesses manage and automate their field force activities through a mobile and web app.</CaseSummary>
+
+  <CaseSection title="Design & Development" lines={['UX & UI Design', 'Front-End Development']}>
+    <Shot src={siteImage} alt="FieldPro marketing website page designs" ratio="1280 / 700" />
+  </CaseSection>
+
+  <CaseSection title="Digital Strategy" lines={['Search Engine Optimisation', 'Web Analytics']}>
+    <Shot src={seoImage} alt="Google Analytics user acquisition report for the FieldPro website" ratio="1280 / 650" />
+  </CaseSection>
+
+  <CaseFooter current="/fieldpro-digital-marketing" />
+</Page>

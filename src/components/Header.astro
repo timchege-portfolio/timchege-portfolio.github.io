@@ -1,0 +1,94 @@
+---
+import Logo from './Logo.astro';
+import { cleanPath, links } from '../data/site';
+
+const isHome = cleanPath(Astro.url.pathname) === '/';
+---
+
+<header>
+  <div class="bar">
+    <a href="/" aria-label="Tim Chege, home"><Logo color="#FF8C66" /></a>
+    <nav aria-label="Main">
+      <a href="/" class="link projects" aria-current={isHome ? 'page' : undefined}>Projects</a>
+      <a href={links.resume} class="link resume">Résumé</a>
+      <a href={links.email} class="link email">Email me</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(#ffffff 0%, rgba(255, 255, 255, 0.5) 100%);
+  }
+
+  .bar {
+    width: var(--column);
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 50px clamp(0px, 1.39cqw, 20px) 50px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(4px, 2.78cqw, 40px);
+  }
+
+  nav a {
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-button);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  nav .projects[aria-current] {
+    color: var(--ink-muted);
+  }
+
+  nav .resume {
+    padding-right: 30px;
+  }
+
+  nav .email {
+    padding: 0 18px;
+    border: 2px solid var(--ink-soft);
+  }
+
+  @container page (max-width: 620px) {
+    header {
+      background: var(--paper);
+    }
+
+    .bar {
+      padding: 16px 0;
+      gap: 8px;
+    }
+
+    nav a:is(.projects, .resume, .email) {
+      padding: 0 8px;
+    }
+  }
+
+  /* Keeps the logo and menu on one row on the narrowest phones. */
+  @container page (max-width: 380px) {
+    nav {
+      gap: 4px;
+    }
+
+    nav a:is(.projects, .resume, .email) {
+      padding: 0 6px;
+    }
+  }
+</style>

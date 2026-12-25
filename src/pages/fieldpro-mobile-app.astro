@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import CaseFooter from '../components/CaseFooter.astro';
+import CaseHero from '../components/CaseHero.astro';
+import CaseSection from '../components/CaseSection.astro';
+import Shot from '../components/Shot.astro';
+import Stat from '../components/Stat.astro';
+import StatIntro from '../components/StatIntro.astro';
+import phonesImage from '../assets/images/app-phones.webp';
+import personasImage from '../assets/images/app-personas.webp';
+import flowsImage from '../assets/images/app-flows.webp';
+import wireframesImage from '../assets/images/app-wireframes.webp';
+import screensImage from '../assets/images/app-screens.webp';
+import test1 from '../assets/images/test-1.webp';
+import test2 from '../assets/images/test-2.webp';
+import test3 from '../assets/images/test-3.webp';
+import test4 from '../assets/images/test-4.webp';
+import test5 from '../assets/images/test-5.webp';
+
+// Each photo is enlarged and shifted inside its frame. All values are percentages of the frame.
+const testing = [
+  { src: test1, alt: 'A person testing the app on a phone in front of a shelf of microwaves', width: 150.2, left: -50.2, top: -25.1 },
+  { src: test2, alt: 'A person in a face mask using the app at a shop counter', width: 200.4, left: -71.9, top: -45.9 },
+  { src: test3, alt: 'A hand holding a phone showing the customers screen', width: 333.8, left: -116.9, top: -15.1 },
+  { src: test4, alt: 'A hand holding a phone showing workflow history', width: 333.8, left: -116.9, top: -15.1 },
+  { src: test5, alt: 'A hand holding a phone showing the stock check submitted screen', width: 333.8, left: -116.9, top: -15.1 },
+];
+const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}vw`;
+---
+
+<Page
+  title="FieldPro Mobile App case study | Tim Chege"
+  description="FieldPro helps businesses manage and automate their field force activities through a mobile and web app."
+>
+  <CaseHero
+    title="FieldPro Mobile App"
+    role="Product Design Lead"
+    company="Optimetriks"
+    years="2019 - 2021"
+    services={['Product Vision', 'UX Research', 'UI Visual Design', 'Usability Testing']}
+    textWidth="21.875%"
+    servicesGap="clamp(28px, 28.49cqw, 410px)"
+    image={{
+      src: phonesImage,
+      alt: 'Three phones showing the FieldPro customers, workflows and stock check screens',
+      width: '75.781%',
+      ratio: '970 / 720',
+    }}
+  />
+
+  <StatIntro
+    statement="FieldPro is an enterprise solution that helps businesses manage and automate their field force activities through a mobile and web app."
+    maxWidth="1200px"
+    gap="clamp(40px, 8.334cqw, 120px)"
+  >
+    <Stat value="196%" label="MRR Growth over 1 year" size="clamp(88px, 8.334cqw, 120px)" loose />
+  </StatIntro>
+
+  <CaseSection title="User Research" lines={['Interviews & Observation', 'Synthesis & Analysis']}>
+    <Shot
+      src={personasImage}
+      alt="Persona sheets for FieldPro users, each with a photo, frustrations, motivations and needs"
+      ratio="1280 / 650"
+      shadow="medium"
+    />
+  </CaseSection>
+
+  <CaseSection title="Information Architecture" lines={['User Flows', 'Wireframes']}>
+    <div class="split">
+      <Image
+        class="flows"
+        src={flowsImage}
+        alt="Sales rep use case user flow"
+        widths={[830, 1240, 2048]}
+        sizes="830px"
+        quality={85}
+      />
+      <Image
+        class="wireframes"
+        src={wireframesImage}
+        alt="Connected wireframes for the FieldPro app"
+        widths={[860, 1290, 2048]}
+        sizes="860px"
+        quality={85}
+      />
+    </div>
+  </CaseSection>
+
+  <CaseSection title="UI Design" lines={['Screens', 'Design System']}>
+    <Shot src={screensImage} alt="FieldPro app screens and design system" ratio="1280 / 650" />
+  </CaseSection>
+
+  <CaseSection title="Usability Testing" lines={['Prototyping', 'User Testing']}>
+    <div class="testing">
+      {
+        testing.map(({ src, alt, width, left, top }) => (
+          <div class="frame">
+            <Image
+              src={src}
+              alt={alt}
+              widths={[480, 768, 1200, 1600]}
+              sizes={`(min-width: 1440px) ${Math.round(2.31 * width)}px, (min-width: 821px) ${scaled(17, width)}, (min-width: 621px) ${scaled(29, width)}, ${scaled(43, width)}`}
+              quality={85}
+              style={`width: ${width}%; left: ${left}%; top: ${top}%`}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </CaseSection>
+
+  <CaseFooter current="/fieldpro-mobile-app" />
+</Page>
+
+<style>
+  .split {
+    display: flex;
+    gap: 40px;
+  }
+
+  .split img {
+    display: block;
+    width: auto;
+    min-width: 0;
+    height: 480px;
+    object-fit: cover;
+  }
+
+  .flows {
+    flex: 603 1 0;
+    object-position: right center;
+    border-radius: 0 var(--radius-image) var(--radius-image) 0;
+  }
+
+  .wireframes {
+    flex: 637 1 0;
+    object-position: left center;
+    border-radius: var(--radius-image) 0 0 var(--radius-image);
+  }
+
+  .testing {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(12px, 2.153cqw, 31px);
+  }
+
+  .frame {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 231 / 370;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.05);
+  }
+
+  .frame img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    display: block;
+  }
+
+  @container page (max-width: 820px) {
+    .split {
+      flex-direction: column;
+    }
+
+    .testing {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container page (max-width: 620px) {
+    .testing {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
