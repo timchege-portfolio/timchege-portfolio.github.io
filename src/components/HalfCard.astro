@@ -12,6 +12,7 @@ interface Props {
   company: string;
   years: string;
   services: string[];
+  tone: 'teal' | 'aqua';
   image: ImageMetadata;
   alt: string;
   /** Distance from the left edge of the card to the laptop image on desktop. */
@@ -21,10 +22,10 @@ interface Props {
   /** Width kept for the role column. */
   roleWidth: string;
 }
-const { href, title, role, company, years, services, image, alt, imageLeft, columnGap, roleWidth } = Astro.props;
+const { href, title, role, company, years, services, tone, image, alt, imageLeft, columnGap, roleWidth } = Astro.props;
 ---
 
-<a href={href} class="card">
+<a href={href} class:list={['card', tone]}>
   <div class="copy">
     <h2><Lines of={title} /></h2>
     <div class="details" style={`column-gap: ${columnGap}`}>
@@ -44,8 +45,17 @@ const { href, title, role, company, years, services, image, alt, imageLeft, colu
     height: 448px;
     border-radius: var(--radius-card);
     overflow: hidden;
-    background: var(--bg-stone-half);
     box-shadow: var(--shadow-card);
+  }
+
+  .teal {
+    background: var(--bg-teal-half);
+    color: var(--paper);
+    --button-color: var(--paper);
+  }
+
+  .aqua {
+    background: var(--bg-aqua-half);
   }
 
   .copy {
