@@ -86,15 +86,4 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
       padding: 0 8px;
     }
   }
-
-  /* Keeps the logo and menu on one row on the narrowest phones. */
-  @container page (max-width: 380px) {
-    nav {
-      gap: 4px;
-    }
-
-    nav a:is(.projects, .resume, .email) {
-      padding: 0 6px;
-    }
-  }
 </style>
