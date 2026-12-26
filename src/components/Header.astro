@@ -28,7 +28,7 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
     width: var(--column);
     margin: 0 auto;
     box-sizing: border-box;
-    padding: 50px clamp(0px, 1.39cqw, 20px) 50px 0;
+    padding: 48px clamp(0px, round(1.39cqw, 4px), 20px) 48px 0;
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
@@ -38,7 +38,7 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
 
   nav {
     display: flex;
-    gap: clamp(4px, 2.78cqw, 40px);
+    gap: clamp(4px, round(2.78cqw, 4px), 40px);
   }
 
   nav a {
@@ -58,12 +58,18 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
   }
 
   nav .resume {
-    padding-right: 30px;
+    padding-right: 32px;
   }
 
   nav .email {
-    padding: 0 18px;
-    border: 2px solid var(--ink-soft);
+    box-shadow: inset 0 0 0 2px var(--ink-soft);
+  }
+
+  /* High contrast modes drop shadows, so draw the outline as a border there. */
+  @media (forced-colors: active) {
+    nav .email {
+      border: 2px solid;
+    }
   }
 
   @container page (max-width: 620px) {

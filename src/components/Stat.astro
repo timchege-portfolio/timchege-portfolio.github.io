@@ -18,14 +18,14 @@ const { value, label, size, loose } = Astro.props;
 <style>
   .number {
     font-family: var(--font-number);
-    line-height: 1;
+    line-height: round(1em, 4px);
     font-weight: 500;
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
 
   .label {
-    margin-top: 14px;
+    margin-top: 16px;
     max-width: 340px;
     font-size: 20px;
     line-height: 28px;
@@ -38,7 +38,7 @@ const { value, label, size, loose } = Astro.props;
   }
 
   .loose .label {
-    margin: 5px 0 0 10px;
+    margin: 4px 0 0 8px;
     max-width: none;
     line-height: 24px;
   }

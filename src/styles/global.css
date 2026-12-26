@@ -83,30 +83,25 @@ a {
 }
 
 .heading {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: 30px;
-  line-height: 45px;
+  line-height: 44px;
   font-weight: 700;
 }
 
 .body {
   font-size: 20px;
-  line-height: 30px;
+  line-height: 32px;
 }
 
 .body + .body {
-  margin-top: 15px;
+  margin-top: 16px;
 }
 
 .statement {
   font-size: clamp(24px, 2.778cqw, 40px);
-  line-height: 1.4;
+  line-height: round(1.4em, 4px);
   font-weight: 500;
-}
-
-.inline-link {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* Three equal columns that stack on small screens */

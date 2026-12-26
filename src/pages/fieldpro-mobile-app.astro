@@ -20,7 +20,7 @@ import test5 from '../assets/images/test-5.webp';
 
 // Each photo is enlarged and shifted inside its frame. All values are percentages of the frame.
 const testing = [
-  { src: test1, alt: 'A person testing the app on a phone in front of a shelf of microwaves', width: 150.2, left: -50.2, top: -25.1 },
+  { src: test1, alt: 'A person testing the app on a phone in front of a shelf of microwaves', width: 151.2, left: -50.2, top: -25.1 },
   { src: test2, alt: 'A person in a face mask using the app at a shop counter', width: 200.4, left: -71.9, top: -45.9 },
   { src: test3, alt: 'A hand holding a phone showing the customers screen', width: 333.8, left: -116.9, top: -15.1 },
   { src: test4, alt: 'A hand holding a phone showing workflow history', width: 333.8, left: -116.9, top: -15.1 },
@@ -39,20 +39,21 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
     company="Optimetriks"
     years="2019 - 2021"
     services={['Product Vision', 'UX Research', 'UI Visual Design', 'Usability Testing']}
-    textWidth="21.875%"
-    servicesGap="clamp(28px, 28.49cqw, 410px)"
+    textWidth="round(21.875%, 4px)"
+    servicesGap="clamp(28px, round(28.34cqw, 4px), 408px)"
     image={{
       src: phonesImage,
       alt: 'Three phones showing the FieldPro customers, workflows and stock check screens',
-      width: '75.781%',
-      ratio: '970 / 720',
+      width: 'round(75.625%, 4px)',
+      ratio: '968 / 720',
     }}
   />
 
   <StatIntro
     statement="FieldPro is an enterprise solution that helps businesses manage and automate their field force activities through a mobile and web app."
     maxWidth="1200px"
-    gap="clamp(40px, 8.334cqw, 120px)"
+    gap="clamp(40px, round(8.334cqw, 4px), 120px)"
+    statsWidth="min(300px, round(20.834cqw, 4px))"
   >
     <Stat value="196%" label="MRR Growth over 1 year" size="clamp(88px, 8.334cqw, 120px)" loose />
   </StatIntro>
@@ -61,7 +62,7 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
     <Shot
       src={personasImage}
       alt="Persona sheets for FieldPro users, each with a photo, frustrations, motivations and needs"
-      ratio="1280 / 650"
+      ratio="1280 / 648"
       shadow="medium"
     />
   </CaseSection>
@@ -88,7 +89,7 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
   </CaseSection>
 
   <CaseSection title="UI Design" lines={['Screens', 'Design System']}>
-    <Shot src={screensImage} alt="FieldPro app screens and design system" ratio="1280 / 650" />
+    <Shot src={screensImage} alt="FieldPro app screens and design system" ratio="1280 / 648" />
   </CaseSection>
 
   <CaseSection title="Usability Testing" lines={['Prototyping', 'User Testing']}>
@@ -100,7 +101,7 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
               src={src}
               alt={alt}
               widths={[480, 768, 1200, 1600]}
-              sizes={`(min-width: 1440px) ${Math.round(2.31 * width)}px, (min-width: 821px) ${scaled(17, width)}, (min-width: 621px) ${scaled(29, width)}, ${scaled(43, width)}`}
+              sizes={`(min-width: 1440px) ${Math.round(2.24 * width)}px, (min-width: 821px) ${scaled(17, width)}, (min-width: 621px) ${scaled(29, width)}, ${scaled(43, width)}`}
               quality={85}
               style={`width: ${width}%; left: ${left}%; top: ${top}%`}
             />
@@ -128,13 +129,13 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
   }
 
   .flows {
-    flex: 603 1 0;
+    flex: 604 1 0;
     object-position: right center;
     border-radius: 0 var(--radius-image) var(--radius-image) 0;
   }
 
   .wireframes {
-    flex: 637 1 0;
+    flex: 636 1 0;
     object-position: left center;
     border-radius: var(--radius-image) 0 0 var(--radius-image);
   }
@@ -142,16 +143,16 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
   .testing {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(12px, 2.153cqw, 31px);
+    gap: clamp(12px, round(2.78cqw, 4px), 40px);
   }
 
   .frame {
     position: relative;
     min-width: 0;
-    aspect-ratio: 231 / 370;
+    aspect-ratio: 224 / 360;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.05);
   }
 
   .frame img {

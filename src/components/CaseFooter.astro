@@ -35,14 +35,14 @@ const next = projects[index + 1];
   section {
     width: var(--column-text);
     margin: 0 auto;
-    padding-bottom: clamp(96px, 20.84cqw, 300px);
+    padding-bottom: clamp(96px, round(20.84cqw, 4px), 300px);
   }
 
   h2 {
     margin: 0 0 40px;
     max-width: 1000px;
     font-size: clamp(24px, 2.0834cqw, 30px);
-    line-height: 1.5;
+    line-height: round(1.5em, 4px);
     font-weight: 700;
   }
 

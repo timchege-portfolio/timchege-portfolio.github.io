@@ -18,20 +18,22 @@ interface Props {
   imageLeft: string;
   /** Space between the role and services columns. */
   columnGap: string;
+  /** Width kept for the role column. */
+  roleWidth: string;
 }
-const { href, title, role, company, years, services, image, alt, imageLeft, columnGap } = Astro.props;
+const { href, title, role, company, years, services, image, alt, imageLeft, columnGap, roleWidth } = Astro.props;
 ---
 
 <a href={href} class="card">
   <div class="copy">
     <h2><Lines of={title} /></h2>
     <div class="details" style={`column-gap: ${columnGap}`}>
-      <p>{role}<br /><strong>{company}</strong><br />{years}</p>
+      <p style={`min-width: ${roleWidth}`}>{role}<br /><strong>{company}</strong><br />{years}</p>
       <p><Lines of={services} /></p>
     </div>
     <Button variant="small">Learn more</Button>
   </div>
-  <Image class="shot" src={image} alt={alt} widths={[554, 831, 1108]} sizes="554px" quality={85} style={`left: ${imageLeft}`} />
+  <Image class="shot" src={image} alt={alt} widths={[552, 828, 1104]} sizes="552px" quality={85} style={`left: ${imageLeft}`} />
 </a>
 
 <style>
@@ -39,15 +41,16 @@ const { href, title, role, company, years, services, image, alt, imageLeft, colu
     position: relative;
     flex: 1 1 520px;
     min-width: 0;
-    height: 450px;
+    height: 448px;
     border-radius: var(--radius-card);
     overflow: hidden;
     background: var(--bg-stone-half);
+    box-shadow: var(--shadow-card);
   }
 
   .copy {
     position: relative;
-    padding: 85px 0 0 60px;
+    padding: 84px 0 0 60px;
     display: flex;
     flex-direction: column;
     font-size: 16px;
@@ -55,7 +58,7 @@ const { href, title, role, company, years, services, image, alt, imageLeft, colu
   }
 
   h2 {
-    margin: 0 0 30px;
+    margin: 0 0 32px;
     font-size: 30px;
     line-height: 36px;
     font-weight: 700;
@@ -65,15 +68,16 @@ const { href, title, role, company, years, services, image, alt, imageLeft, colu
     display: flex;
     flex-wrap: wrap;
     row-gap: 16px;
-    margin-bottom: 74px;
+    margin-bottom: 72px;
   }
 
   .shot {
     position: absolute;
     top: 28px;
-    width: 554px;
+    width: 552px;
     height: auto;
-    aspect-ratio: 554 / 360;
+    aspect-ratio: 552 / 360;
+    object-fit: cover;
     display: block;
   }
 

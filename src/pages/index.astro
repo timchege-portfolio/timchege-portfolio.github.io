@@ -5,6 +5,8 @@ import HalfCard from '../components/HalfCard.astro';
 import PhotoCard from '../components/PhotoCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { links } from '../data/site';
+import agentsImage from '../assets/images/ag-researcher.jpg';
+import companionsImage from '../assets/images/co-collage.jpg';
 import searchImage from '../assets/images/home-search.webp';
 import appImage from '../assets/images/home-app.webp';
 import fieldproImage from '../assets/images/home-fieldpro.webp';
@@ -35,7 +37,7 @@ const certifications = [
   <section class="intro">
     <h1>AI expert creating valuable products that meet user needs and deliver business goals.</h1>
     <p>
-      Previously at <span class="microsoft"><svg width="18" height="18" viewBox="0 0 18 18" fill="#303030" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z" /></svg><strong>Microsoft</strong>,</span>&nbsp;<strong>Optimetriks</strong>, and <strong>Hone PD</strong>
+      Previously at <span class="microsoft"><svg width="16" height="16" viewBox="0 0 16 16" fill="#303030" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z" /></svg><strong>Microsoft</strong>,</span>&nbsp;<strong>Optimetriks</strong>, and <strong>Hone PD</strong>
     </p>
   </section>
 
@@ -47,40 +49,37 @@ const certifications = [
       company="Microsoft"
       years="2025 - 2026"
       services={['Design Leadership', 'AI Agents', 'UI Design', 'Prototyping']}
-      tone="dark"
-      stat={{
-        value: '1 billion',
-        label: 'People use Windows 11, where agents on the taskbar shipped in 2026',
-        size: 'clamp(56px, 11.11cqw, 160px)',
-        gradient: true,
-      }}
+      tone="plum"
+      layout="bleed"
+      image={{ src: agentsImage, alt: 'The Researcher agent showing its progress above the Windows 11 taskbar' }}
     />
     <ProjectCard
       href="/microsoft-365-companions"
       title={['Microsoft 365', 'Companions']}
-      role="Senior Product Designer"
+      role="Product Designer II"
       company="Microsoft"
       years="2023 - 2026"
       services={['Design Leadership', 'Product Design', 'Onboarding UX', 'Design System']}
-      tone="pink"
-      stat={{
-        value: '450 million+',
-        label: 'Microsoft 365 users, shipped in October 2025',
-        size: 'clamp(48px, 8.33cqw, 120px)',
+      tone="sky"
+      layout="bleed"
+      image={{
+        src: companionsImage,
+        alt: 'A collage of Companions screens, including Calendar’s welcome screen, tips, settings and meeting lists',
       }}
     />
     <ProjectCard
       href="/microsoft-search"
-      title={['Microsoft Search']}
-      role="UX Designer"
+      title={['Office 365 Search']}
+      role="Product Designer II"
       company="Microsoft"
       years="2021 - 2023"
       services={['Product Vision', 'UX Research', 'UI Visual Design', 'Usability Testing']}
       tone="peach"
+      layout="side"
       image={{
         src: searchImage,
         alt: 'Microsoft Search results open in PowerPoint Online on a desktop monitor',
-        ratio: '720 / 651',
+        ratio: '720 / 652',
       }}
     />
     <ProjectCard
@@ -91,10 +90,11 @@ const certifications = [
       years="2019 - 2021"
       services={['Product Vision', 'UX Research', 'UI Visual Design', 'Usability Testing']}
       tone="stone"
+      layout="side"
       image={{
         src: appImage,
         alt: 'Three phones showing the FieldPro customers, workflows and stock check screens',
-        ratio: '720 / 625',
+        ratio: '720 / 624',
       }}
     />
     <div class="pair">
@@ -107,8 +107,9 @@ const certifications = [
         services={['Digital Strategy', 'UX & UI Design', 'Front-End Dev.']}
         image={fieldproImage}
         alt="FieldPro marketing website on a laptop"
-        imageLeft="366px"
+        imageLeft="368px"
         columnGap="20px"
+        roleWidth="164px"
       />
       <HalfCard
         href="/wowzi-digital-marketing"
@@ -119,8 +120,9 @@ const certifications = [
         services={['Visual Design']}
         image={wowziImage}
         alt="Wowzi marketing website on a laptop"
-        imageLeft="363px"
-        columnGap="30px"
+        imageLeft="364px"
+        columnGap="32px"
+        roleWidth="168px"
       />
     </div>
     <PhotoCard
@@ -188,16 +190,15 @@ const certifications = [
 
 <style>
   .intro {
-    width: min(1180px, 88.889%);
+    width: min(1184px, 100% - var(--gutters));
     margin: 0 auto;
-    padding: clamp(48px, 10.1cqw, 145.5px) 0 clamp(72px, 17.8cqw, 256.5px);
+    padding: clamp(48px, round(10cqw, 4px), 144px) 0 clamp(72px, round(17.8cqw, 4px), 256px);
   }
 
   h1 {
-    margin: 0 0 0 -2px;
     max-width: 940px;
     font-size: clamp(34px, 3.3334cqw, 48px);
-    line-height: 1.25;
+    line-height: round(1.25em, 4px);
     letter-spacing: -0.01em;
     font-weight: 600;
     color: transparent;
@@ -207,9 +208,9 @@ const certifications = [
   }
 
   .intro p {
-    margin-top: 39.5px;
+    margin-top: 40px;
     font-size: 20px;
-    line-height: 30px;
+    line-height: 32px;
   }
 
   /* Keeps the Windows mark on the same line as the word it belongs to. */
@@ -218,71 +219,70 @@ const certifications = [
   }
 
   .microsoft svg {
-    vertical-align: -2px;
-    margin: 0 5px 0 3px;
+    margin: 0 4px;
   }
 
   .projects {
     display: flex;
     flex-direction: column;
-    gap: 50px;
+    gap: 48px;
   }
 
   .pair {
     display: flex;
     flex-wrap: wrap;
-    gap: 50px;
+    gap: 48px;
     border-radius: var(--radius-card);
   }
 
   .background {
     width: var(--column-text);
     margin: 0 auto;
-    padding-top: clamp(80px, 11.12cqw, 160px);
+    padding-top: clamp(80px, round(11.12cqw, 4px), 160px);
     display: flex;
     flex-direction: column;
-    gap: 50px;
+    gap: 48px;
   }
 
   .background h2 {
-    margin: 0 0 15px;
+    margin: 0 0 16px;
     font-size: 30px;
-    line-height: 45px;
+    line-height: 44px;
     font-weight: 700;
   }
 
   .cols {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px 112px;
+    gap: 16px 112px;
   }
 
   .list {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 16px;
     font-size: 20px;
-    line-height: 30px;
+    line-height: 32px;
   }
 
   .tight,
   .tight .list {
-    row-gap: 10px;
+    row-gap: 8px;
   }
 
   .contact {
     width: var(--column-text);
     margin: 0 auto;
-    padding: clamp(80px, 11.12cqw, 160px) 0 clamp(96px, 20.84cqw, 300px);
+    padding: clamp(80px, round(11.12cqw, 4px), 160px) 0 clamp(96px, round(20.84cqw, 4px), 300px);
     display: flex;
     flex-direction: column;
-    gap: 50px;
+    gap: 48px;
   }
 
   .contact h2 {
     max-width: 1000px;
     font-size: clamp(28px, 2.778cqw, 40px);
-    line-height: 1.5;
+    line-height: round(1.5em, 4px);
     font-weight: 700;
   }
 

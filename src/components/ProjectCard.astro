@@ -1,5 +1,7 @@
 ---
-// Full-width project card on the home page. Shows either an image or a big number.
+// Full-width project card on the home page.
+//   layout "side"   the image sits beside the text, uncropped
+//   layout "bleed"  the image runs to the card edges and fades into its background
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Button from './Button.astro';
@@ -12,11 +14,12 @@ interface Props {
   company: string;
   years: string;
   services: string[];
-  tone: 'dark' | 'pink' | 'peach' | 'stone';
-  image?: { src: ImageMetadata; alt: string; ratio: string };
-  stat?: { value: string; label: string; size: string; gradient?: boolean };
+  tone: 'plum' | 'sky' | 'peach' | 'stone';
+  layout: 'side' | 'bleed';
+  image: { src: ImageMetadata; alt: string; ratio?: string };
 }
-const { href, title, role, company, years, services, tone, image, stat } = Astro.props;
+const { href, title, role, company, years, services, tone, layout, image } = Astro.props;
+const side = layout === 'side';
 ---
 
 <a href={href} class:list={['card', tone]}>
@@ -26,46 +29,38 @@ const { href, title, role, company, years, services, tone, image, stat } = Astro
     <p class="services"><Lines of={services} /></p>
     <Button variant="small">Learn more</Button>
   </div>
-  {
-    image && (
-      <Image
-        class="shot"
-        src={image.src}
-        alt={image.alt}
-        widths={[480, 720, 1080, 1440]}
-        sizes="(min-width: 1440px) 720px, (min-width: 1151px) 50vw, (min-width: 821px) 45vw, calc(89vw - 48px)"
-        quality={85}
-        style={`aspect-ratio: ${image.ratio}`}
-      />
-    )
-  }
-  {
-    stat && (
-      <div class="figure">
-        <p class:list={['number', { gradient: stat.gradient }]} style={`font-size: ${stat.size}`}>{stat.value}</p>
-        <p class="label">{stat.label}</p>
-      </div>
-    )
-  }
+  <Image
+    class={layout}
+    src={image.src}
+    alt={image.alt}
+    widths={side ? [480, 720, 1080, 1440] : [640, 960, 1280, 1600, 2136]}
+    sizes={side
+      ? '(min-width: 1440px) 720px, (min-width: 1151px) 50vw, (min-width: 821px) 45vw, calc(89vw - 48px)'
+      : '(min-width: 821px) 1068px, 106vw'}
+    quality={side ? 85 : 90}
+    style={image.ratio && `aspect-ratio: ${image.ratio}`}
+  />
 </a>
 
 <style>
   .card {
+    position: relative;
     height: 600px;
     border-radius: var(--radius-card);
     overflow: hidden;
     display: flex;
     align-items: flex-start;
+    box-shadow: var(--shadow-card);
   }
 
-  .dark {
-    background: var(--bg-dark);
+  .plum {
+    background: var(--bg-plum);
     color: var(--paper-warm);
     --button-color: var(--paper-warm);
   }
 
-  .pink {
-    background: var(--bg-pink);
+  .sky {
+    background: var(--bg-sky);
   }
 
   .peach {
@@ -79,10 +74,12 @@ const { href, title, role, company, years, services, tone, image, stat } = Astro
   }
 
   .copy {
+    position: relative;
+    z-index: 1;
     flex: 1 1 0;
     min-width: 0;
     box-sizing: border-box;
-    padding: 130px 0 0 7.03%;
+    padding: 128px 0 0 round(6.875%, 4px);
     display: flex;
     flex-direction: column;
     font-size: 16px;
@@ -90,64 +87,63 @@ const { href, title, role, company, years, services, tone, image, stat } = Astro
   }
 
   h2 {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     font-size: 30px;
     line-height: 36px;
     font-weight: 700;
   }
 
   .services {
-    margin: 78px 0 50px;
+    margin: 80px 0 48px;
   }
 
-  .shot {
-    flex: none;
-    width: 56.25%;
-    height: auto;
-    margin: 60px 7.81% 0 0;
+  img {
     display: block;
+    object-fit: cover;
   }
 
-  .figure {
+  .side {
     flex: none;
-    align-self: flex-end;
-    width: 56.25%;
-    margin: 0 7.81% 110px 0;
+    width: round(56.25%, 4px);
+    height: auto;
+    margin: 60px round(7.8125%, 4px) 0 0;
   }
 
-  .number {
-    width: fit-content;
-    font-family: var(--font-number);
-    line-height: 1;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
+  .bleed {
+    position: absolute;
+    right: 0;
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
   }
 
-  .gradient {
-    color: transparent;
-    background: linear-gradient(100deg, var(--peach) 0%, var(--pink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
+  .plum .bleed {
+    --fade: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.12) 5%, rgba(0, 0, 0, 0.4) 12%, rgba(0, 0, 0, 0.78) 21%, #000000 32%);
+    top: -72px;
+    width: 1036px;
+    height: 672px;
+    object-position: right bottom;
   }
 
-  .label {
-    margin-top: 20px;
-    font-size: 20px;
-    line-height: 30px;
-    font-weight: 600;
+  .sky .bleed {
+    --fade: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 6%, rgba(0, 0, 0, 0.8) 13%, #000000 21%);
+    top: 0;
+    width: round(71.875%, 4px);
+    height: 100%;
+    object-position: left center;
   }
 
   @container page (max-width: 1150px) {
-    .shot {
-      width: 50%;
+    .side {
+      width: round(50%, 4px);
     }
-  }
 
-  /* Long titles wrap onto more lines here, so start higher to keep the button inside the card. */
-  @container page (max-width: 1000px) {
-    .copy {
-      padding-top: 80px;
+    .plum .bleed,
+    .sky .bleed {
+      width: round(60%, 4px);
+    }
+
+    .plum .bleed {
+      object-position: 47% bottom;
     }
   }
 
@@ -155,6 +151,10 @@ const { href, title, role, company, years, services, tone, image, stat } = Astro
     .card {
       flex-direction: column;
       height: auto;
+    }
+
+    .sky {
+      background: var(--bg-sky-stacked);
     }
 
     .copy {
@@ -165,15 +165,18 @@ const { href, title, role, company, years, services, tone, image, stat } = Astro
       margin-top: 28px;
     }
 
-    .shot {
+    .side {
       width: calc(100% - 48px);
       margin: 32px 24px -28px;
     }
 
-    .figure {
-      align-self: flex-start;
-      width: auto;
-      margin: 36px 24px;
+    .plum .bleed,
+    .sky .bleed {
+      --fade: linear-gradient(180deg, transparent 0%, #000000 45%);
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
     }
   }
 </style>

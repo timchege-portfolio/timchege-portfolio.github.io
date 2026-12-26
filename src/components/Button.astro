@@ -2,7 +2,7 @@
 // The one button on the site.
 //   solid    dark, 60px tall
 //   outline  bordered, 60px tall
-//   small    bordered, 42px tall, takes the text colour of the card it sits in
+//   small    bordered, 40px tall, takes the text colour of the card it sits in
 // Without an href it renders a <span>, for use inside a card that is already a link.
 interface Props {
   variant: 'solid' | 'outline' | 'small';
@@ -15,9 +15,9 @@ const Tag = href ? 'a' : 'span';
 
 <Tag href={href} class:list={['button', variant, { link: href, stepper: arrow }]}
   >{arrow === 'back' && (
-    <svg class="back" width="11" height="18" viewBox="-1 -1 11 18" aria-hidden="true"><path d="M8 0L8.969 .969L1.938 8L8.969 15.031L8 16L0 8L8 0Z" fill="#000000" stroke="#000000" /></svg>
+    <svg class="back" width="12" height="20" viewBox="-1.5 -2 12 20" aria-hidden="true"><path d="M8 0L8.969 .969L1.938 8L8.969 15.031L8 16L0 8L8 0Z" fill="#000000" stroke="#000000" /></svg>
   )}<slot />{arrow === 'forward' && (
-    <svg class="forward" width="11" height="18" viewBox="-1 -1 11 18" aria-hidden="true"><path d="M1 16L.031 15.031L7.062 8L.031 .969L1 0L9 8L1 16Z" fill="#000000" stroke="#000000" /></svg>
+    <svg class="forward" width="12" height="20" viewBox="-1.5 -2 12 20" aria-hidden="true"><path d="M1 16L.031 15.031L7.062 8L.031 .969L1 0L9 8L1 16Z" fill="#000000" stroke="#000000" /></svg>
   )}</Tag
 >
 
@@ -32,37 +32,45 @@ const Tag = href ? 'a' : 'span';
   }
 
   .solid {
-    padding: 0 30px;
+    padding: 0 32px;
     background: var(--ink);
     color: var(--paper);
     font-weight: 500;
   }
 
   .outline {
-    padding: 0 38px;
-    border: 2px solid var(--ink);
+    padding: 0 40px;
+    box-shadow: inset 0 0 0 2px var(--ink);
     font-weight: 600;
   }
 
   .stepper {
-    padding: 0 28px;
+    padding: 0 32px;
   }
 
   .small {
     align-self: flex-start;
-    height: 42px;
-    padding: 0 18px;
-    border: 2px solid var(--button-color, var(--ink));
+    height: 40px;
+    padding: 0 20px;
+    box-shadow: inset 0 0 0 2px var(--button-color, var(--ink));
     font-size: 14px;
     font-weight: 600;
     color: var(--button-color, var(--ink));
   }
 
   .back {
-    margin-right: 10px;
+    margin-right: 8px;
   }
 
   .forward {
-    margin-left: 10px;
+    margin-left: 8px;
+  }
+
+  /* High contrast modes drop shadows, so draw the outline as a border there. */
+  @media (forced-colors: active) {
+    .outline,
+    .small {
+      border: 2px solid;
+    }
   }
 </style>

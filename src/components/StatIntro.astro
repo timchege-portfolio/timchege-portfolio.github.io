@@ -4,19 +4,21 @@ interface Props {
   statement: string;
   maxWidth?: string;
   gap?: string;
+  /** Width kept for the numbers. */
+  statsWidth?: string;
 }
-const { statement, maxWidth = '1280px', gap = 'clamp(40px, 6.95cqw, 100px)' } = Astro.props;
+const { statement, maxWidth = '1280px', gap = 'clamp(40px, round(6.667cqw, 4px), 96px)', statsWidth = 'auto' } = Astro.props;
 ---
 
-<section style={`width: min(${maxWidth}, 88.889%); column-gap: ${gap}`}>
-  <div class="stats"><slot /></div>
+<section style={`width: min(${maxWidth}, 100% - var(--gutters)); column-gap: ${gap}`}>
+  <div class="stats" style={`min-width: ${statsWidth}`}><slot /></div>
   <p class="statement">{statement}</p>
 </section>
 
 <style>
   section {
     margin: 0 auto;
-    padding-top: clamp(64px, 9.73cqw, 140px);
+    padding-top: clamp(64px, round(9.73cqw, 4px), 140px);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -26,7 +28,7 @@ const { statement, maxWidth = '1280px', gap = 'clamp(40px, 6.95cqw, 100px)' } = 
   .stats {
     flex: 0 1 auto;
     max-width: 100%;
-    padding-top: 10px;
+    padding-top: 8px;
     display: flex;
     flex-direction: column;
     gap: 40px;

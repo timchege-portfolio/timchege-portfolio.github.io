@@ -6,7 +6,7 @@ interface Props {
   maxWidth?: string;
   class?: string;
 }
-const { as: Tag = 'p', indent = '43.75%', maxWidth = 'none', class: className } = Astro.props;
+const { as: Tag = 'p', indent = 'round(43.75%, 4px)', maxWidth = 'none', class: className } = Astro.props;
 ---
 
 <Tag class:list={['indented', className]} style={`--indent: ${indent}; max-width: ${maxWidth}`}><slot /></Tag>

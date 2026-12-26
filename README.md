@@ -53,12 +53,10 @@ SITE_URL=https://your-address.com npm run build
 
 The previous/next buttons and the footer list both follow the project order in `src/data/site.ts`.
 
-## Add the Companions screenshots
+## Spacing
 
-Save the images as `people`, `files` and `calendar` (`.png`, `.jpg` or `.webp`) in `src/assets/images/companions/`. Each one replaces its placeholder on the next build. Then update the `alt` text at the top of `src/pages/microsoft-365-companions.astro`. The frames are 1200 by 1028; other shapes are fitted inside without cropping.
+Spacing, sizes and corner radii follow a 4px grid. Fluid values use CSS `round()` to stay on it, so keep new values to multiples of 4.
 
-## Image rules
+## Fonts
 
-- `ag-store.png` and `co-taskbar.jpg` are used under Microsoft's screenshot policy: resize only, never crop, round or recolour. They are served as the original files.
-- Keep the credit lines on the two Microsoft pages, including the CC BY 4.0 link and "Used with permission from Microsoft."
-- Fonts are Poppins and Inter, both under the SIL Open Font License. The licences are in `public/fonts/`.
+Poppins and Inter are both under the SIL Open Font License. The licences are in `public/fonts/`.

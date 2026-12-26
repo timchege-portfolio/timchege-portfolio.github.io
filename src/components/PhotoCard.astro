@@ -34,12 +34,13 @@ const { href, title, role, company, years, services, cta, image, alt } = Astro.p
     position: relative;
     height: 500px;
     box-sizing: border-box;
-    padding: 90px 7.03% 0;
+    padding: 88px round(6.875%, 4px) 0;
     border-radius: var(--radius-card);
     overflow: hidden;
     background: #2b2722;
     color: var(--paper-warm);
     --button-color: var(--paper-warm);
+    box-shadow: var(--shadow-card);
     display: block;
   }
 
@@ -61,14 +62,14 @@ const { href, title, role, company, years, services, cta, image, alt } = Astro.p
   }
 
   h2 {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     font-size: 30px;
     line-height: 36px;
     font-weight: 700;
   }
 
   .services {
-    margin: 34px 0 35px;
+    margin: 36px 0;
   }
 
   @container page (max-width: 620px) {

@@ -1,0 +1,67 @@
+---
+// Three short points under a rule, each with an optional status icon.
+interface Props {
+  points: { title: string; text: string; icon?: 'progress' | 'attention' | 'complete' }[];
+}
+const { points } = Astro.props;
+---
+
+<div class="points three">
+  {
+    points.map(({ title, text, icon }) => (
+      <div>
+        <h3>
+          {icon && (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              {icon === 'progress' && (
+                <>
+                  <circle cx="12" cy="12" r="9" stroke="#d9d9d9" stroke-width="3" />
+                  <path d="M12 3a9 9 0 0 1 9 9" stroke="#0f6cbd" stroke-width="3" stroke-linecap="round" />
+                </>
+              )}
+              {icon === 'attention' && (
+                <>
+                  <circle cx="12" cy="12" r="11" fill="#f7c600" />
+                  <path d="M12 6v7.5" stroke="#202020" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="12" cy="17.4" r="1.5" fill="#202020" />
+                </>
+              )}
+              {icon === 'complete' && (
+                <>
+                  <circle cx="12" cy="12" r="11" fill="#107c10" />
+                  <path d="M7 12.4l3.4 3.4L17 9" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </>
+              )}
+            </svg>
+          )}
+          {title}
+        </h3>
+        <p>{text}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .points {
+    margin-top: 60px;
+    padding-top: 32px;
+    gap: 32px 64px;
+    box-shadow: inset 0 2px 0 var(--ink);
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  svg {
+    flex: none;
+  }
+</style>

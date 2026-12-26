@@ -9,11 +9,11 @@ const { maxWidth } = Astro.props;
 ---
 
 <section class="column">
-  <IndentedText class="statement" indent="29.6875%" maxWidth={maxWidth}><slot /></IndentedText>
+  <IndentedText class="statement" indent="round(29.6875%, 4px)" maxWidth={maxWidth}><slot /></IndentedText>
 </section>
 
 <style>
   section {
-    padding: clamp(64px, 8.75cqw, 126px) 0 16px;
+    padding: clamp(64px, round(8.89cqw, 4px), 128px) 0 16px;
   }
 </style>

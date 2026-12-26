@@ -6,11 +6,11 @@ import { links, projects } from '../data/site';
 <footer>
   <div class="inner">
     <a href="/" aria-label="Tim Chege, home"><Logo color="#303030" /></a>
-    <div class="group">
+    <div class="group projects">
       <p><a href="/" class="link">Projects</a></p>
       {projects.map((project) => <a href={project.href} class="link item">{project.name}</a>)}
     </div>
-    <div class="group">
+    <div class="group downloads">
       <p>Downloads</p>
       <a href={links.resume} class="link item">Résumé (1 page CV)</a>
       <a href={links.industrialDesign} class="link item">Industrial Design Portfolio</a>
@@ -37,14 +37,22 @@ import { links, projects } from '../data/site';
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 40px clamp(32px, 8.334cqw, 120px);
+    gap: 40px clamp(32px, round(8.334cqw, 4px), 120px);
   }
 
   .group {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .projects {
+    min-width: 208px;
+  }
+
+  .downloads {
+    min-width: 152px;
   }
 
   p {
@@ -55,6 +63,6 @@ import { links, projects } from '../data/site';
 
   .item {
     font-size: 12px;
-    line-height: 15px;
+    line-height: 16px;
   }
 </style>
