@@ -3,6 +3,7 @@
 //   solid    dark, 60px tall
 //   outline  bordered, 60px tall
 //   small    bordered, 40px tall, takes the text colour of the card it sits in
+// Hover styles are shared with the header button and live in global.css (.fill).
 // Without an href it renders a <span>, for use inside a card that is already a link.
 interface Props {
   variant: 'solid' | 'outline' | 'small';
@@ -13,7 +14,7 @@ const { variant, href, arrow } = Astro.props;
 const Tag = href ? 'a' : 'span';
 ---
 
-<Tag href={href} class:list={['button', variant, { link: href, stepper: arrow }]}
+<Tag href={href} class:list={['button', 'fill', variant, { stepper: arrow }]}
   >{arrow === 'back' && (
     <svg class="back" width="12" height="20" viewBox="-1.5 -2 12 20" aria-hidden="true"><path d="M8 0L8.969 .969L1.938 8L8.969 15.031L8 16L0 8L8 0Z" fill="#000000" stroke="#000000" /></svg>
   )}<slot />{arrow === 'forward' && (
@@ -36,6 +37,7 @@ const Tag = href ? 'a' : 'span';
     background: var(--ink);
     color: var(--paper);
     font-weight: 500;
+    --hover-fill: color-mix(in srgb, var(--ink) 86%, var(--paper));
   }
 
   .outline {
@@ -64,6 +66,20 @@ const Tag = href ? 'a' : 'span';
 
   .forward {
     margin-left: 8px;
+  }
+
+  .stepper svg {
+    transition: translate 160ms ease-out;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .stepper:hover .back {
+      translate: -4px;
+    }
+
+    .stepper:hover .forward {
+      translate: 4px;
+    }
   }
 
   /* High contrast modes drop shadows, so draw the outline as a border there. */

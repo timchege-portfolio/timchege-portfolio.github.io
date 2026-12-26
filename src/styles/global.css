@@ -116,6 +116,39 @@ a {
   }
 }
 
+/* Hover on cards and buttons. Text links underline instead, see .link above.
+   A card and the button inside it respond together. This only applies where
+   there is a real pointer, so nothing stays highlighted after a tap. */
+.card {
+  isolation: isolate;
+  transition: box-shadow 240ms ease-out;
+}
+
+.card img {
+  transition: scale 400ms ease-out;
+}
+
+.fill {
+  transition: background-color 160ms ease-out;
+}
+
+@media (hover: hover) {
+  a.card:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  a.fill:hover,
+  .card:hover .fill {
+    background-color: var(--hover-fill, color-mix(in srgb, currentColor 10%, transparent));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover img {
+    scale: 1.02;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
