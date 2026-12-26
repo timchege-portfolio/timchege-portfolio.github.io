@@ -50,6 +50,7 @@ SITE_URL=https://your-address.com npm run build
 | Header, footer, cards, buttons, case study parts | `src/components/` |
 | Page titles, descriptions, social tags | top of each page file, and `src/layouts/Page.astro` |
 | Images | `src/assets/images/` |
+| Résumé and full CV | `public/tim-chege-resume.pdf` and `public/tim-chege-full-cv.pdf`. Replace the file, keep the name |
 
 The previous/next buttons and the footer list both follow the project order in `src/data/site.ts`.
 
