@@ -25,7 +25,7 @@ const side = layout === 'side';
 <a href={href} class:list={['card', tone]}>
   <div class="copy">
     <h2><Lines of={title} /></h2>
-    <p>{role}, <strong>{company}</strong><br />{years}</p>
+    <p>{role}.&nbsp;<strong>{company}</strong><br />{years}</p>
     <p class="services"><Lines of={services} /></p>
     <Button variant="small">Learn more</Button>
   </div>
@@ -69,8 +69,6 @@ const side = layout === 'side';
 
   .teal {
     background: var(--bg-teal);
-    color: var(--paper);
-    --button-color: var(--paper);
   }
 
   .copy {

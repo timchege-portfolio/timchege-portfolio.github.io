@@ -11,13 +11,13 @@
   --pink: #ff66a6;
 
   /* Card and panel backgrounds */
-  --bg-plum: linear-gradient(90deg, #2e1922 0%, #2e1922 30%, #3e2790 60%, #3e2790 100%);
+  --bg-plum: linear-gradient(90deg, #4f2537 0%, #4f2537 30%, #3e2790 60%, #3e2790 100%);
   --bg-sky: linear-gradient(90deg, rgba(183, 228, 247, 0.55) 0%, rgba(183, 228, 247, 0.45) 22%, rgba(183, 228, 247, 0.18) 38%, rgba(183, 228, 247, 0) 55%);
   --bg-sky-stacked: linear-gradient(100deg, rgba(183, 228, 247, 0.55) 0%, rgba(183, 228, 247, 0.45) 45%, rgba(183, 228, 247, 0.25) 100%);
   --bg-peach: radial-gradient(100% 330.489% at 100% 100%, #ff8c6600 0%, #ff8c6640 77%, #ff8c6680 100%);
-  --bg-teal: radial-gradient(100% 330.489% at 100% 100%, #03505d00 0%, #03505d80 50%, #03505d 100%);
-  --bg-teal-half: radial-gradient(100% 330.489% at 100% 100%, #03505d00 0%, #03505d80 25%, #03505d 100%);
-  --bg-aqua-half: radial-gradient(100% 330.489% at 100% 100%, #a6e4f100 0%, #a6e4f180 25%, #a6e4f1 100%);
+  --bg-teal: radial-gradient(100% 330.489% at 100% 100%, #03505d00 0%, #03505d33 50%, #03505d54 100%);
+  --bg-teal-half: radial-gradient(100% 330.489% at 100% 100%, #03505d00 0%, #03505d26 25%, #03505d4d 100%);
+  --bg-aqua-half: radial-gradient(100% 330.489% at 100% 100%, #a6e4f100 0%, #a6e4f14d 25%, #a6e4f1b3 100%);
 
   /* Type */
   --font-text: Poppins, sans-serif;

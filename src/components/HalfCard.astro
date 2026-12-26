@@ -11,7 +11,7 @@ interface Props {
   role: string;
   company: string;
   years: string;
-  services: string[];
+  services?: string[];
   tone: 'teal' | 'aqua';
   image: ImageMetadata;
   alt: string;
@@ -30,7 +30,7 @@ const { href, title, role, company, years, services, tone, image, alt, imageLeft
     <h2><Lines of={title} /></h2>
     <div class="details" style={`column-gap: ${columnGap}`}>
       <p style={`min-width: ${roleWidth}`}>{role}<br /><strong>{company}</strong><br />{years}</p>
-      <p><Lines of={services} /></p>
+      {services && <p><Lines of={services} /></p>}
     </div>
     <Button variant="small">Learn more</Button>
   </div>
@@ -50,8 +50,6 @@ const { href, title, role, company, years, services, tone, image, alt, imageLeft
 
   .teal {
     background: var(--bg-teal-half);
-    color: var(--paper);
-    --button-color: var(--paper);
   }
 
   .aqua {
