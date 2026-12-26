@@ -43,7 +43,7 @@ const certifications = [
     <h1>AI expert creating valuable products that meet user needs and deliver business goals.</h1>
     <p>
       <span>Previously at</span>
-      <span><svg width="16" height="16" viewBox="0 0 16 16" fill="#303030" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z" /></svg><strong>Microsoft,</strong></span>
+      <span><svg width="16" height="16" viewBox="0 0 16 16" fill="#303030" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z" /></svg><strong><a href={links.microsoft} class="link">Microsoft</a>,</strong></span>
       <span><strong><a href={links.optimetriks} class="link">Optimetriks</a></strong>,</span>
       <span>and <strong><a href={links.honePd} class="link">Hone PD</a></strong></span>
     </p>
@@ -201,11 +201,11 @@ const certifications = [
 <style>
   .intro {
     width: min(1184px, 100% - var(--gutters));
-    /* 640px at every size, and taller only if a visitor enlarges the text. */
-    min-height: 640px;
     box-sizing: border-box;
     margin: 0 auto;
-    padding: clamp(48px, round(10cqw, 4px), 144px) 0 72px;
+    /* The space below makes the intro 640px tall at 1440px, as designed, and
+       shrinks with the screen so the first project comes up sooner. */
+    padding: clamp(48px, round(10cqw, 4px), 144px) 0 clamp(64px, round(16.95cqw, 4px), 244px);
   }
 
   h1 {
