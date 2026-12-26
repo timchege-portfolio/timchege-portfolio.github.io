@@ -14,7 +14,7 @@
   --bg-plum: linear-gradient(90deg, #2e1922 0%, #2e1922 30%, #3e2790 60%, #3e2790 100%);
   --bg-sky: linear-gradient(90deg, rgba(183, 228, 247, 0.55) 0%, rgba(183, 228, 247, 0.45) 22%, rgba(183, 228, 247, 0.18) 38%, rgba(183, 228, 247, 0) 55%);
   --bg-sky-stacked: linear-gradient(100deg, rgba(183, 228, 247, 0.55) 0%, rgba(183, 228, 247, 0.45) 45%, rgba(183, 228, 247, 0.25) 100%);
-  --bg-peach: radial-gradient(100% 330.489% at 100% 100%, rgba(255, 140, 102, 0.25) 0%, rgba(255, 140, 102, 0.75) 100%);
+  --bg-peach: radial-gradient(100% 330.489% at 100% 100%, #ff8c6600 0%, #ff8c6680 100%);
   --bg-stone: radial-gradient(100% 333.867% at 100% 100%, rgba(163, 160, 143, 0.25) 0%, rgba(163, 160, 143, 0.1) 100%);
   --bg-stone-half: radial-gradient(237.654% 233.275% at 100% 82.8889%, rgba(163, 160, 143, 0.2) 0%, rgba(163, 160, 143, 0.08) 100%);
 
