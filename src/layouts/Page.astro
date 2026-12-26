@@ -41,7 +41,8 @@ const socialImage = Astro.site ? new URL('/social-card.png', Astro.site).href : 
     <meta property="og:image:alt" content="Tim Chege. AI expert creating valuable products that meet user needs and deliver business goals." />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  {/* The empty handler lets iPhones show the press styles in global.css. */}
+  <body ontouchstart="">
     <a href="#main" class="skip-link">Skip to content</a>
     <div class="page">
       <Header />

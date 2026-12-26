@@ -66,9 +66,20 @@ a {
   text-decoration: none;
 }
 
-.link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.link {
+  transition: opacity 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.link:active {
+  opacity: 0.6;
+  transition-duration: 60ms;
 }
 
 :focus-visible {
@@ -116,12 +127,13 @@ a {
   }
 }
 
-/* Hover on cards and buttons. Text links underline instead, see .link above.
-   A card and the button inside it respond together. This only applies where
-   there is a real pointer, so nothing stays highlighted after a tap. */
+/* Hover and press on cards and buttons. Text links underline and dim instead,
+   see .link above. A card and the button inside it respond together.
+   Hover only applies where there is a real pointer, so nothing stays
+   highlighted after a tap. Press also works on touch screens. */
 .card {
   isolation: isolate;
-  transition: box-shadow 240ms ease-out;
+  transition: box-shadow 240ms ease-out, scale 240ms ease-out;
 }
 
 .card img {
@@ -129,7 +141,7 @@ a {
 }
 
 .fill {
-  transition: background-color 160ms ease-out;
+  transition: background-color 160ms ease-out, scale 160ms ease-out;
 }
 
 @media (hover: hover) {
@@ -146,6 +158,33 @@ a {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover img {
     scale: 1.02;
+  }
+}
+
+/* After the hover rules, so a press wins over them. It goes in fast enough to
+   show on a quick click, and eases out at the normal speed. */
+a.card:active {
+  box-shadow: var(--shadow-card-press);
+}
+
+a.fill:active,
+.card:active .fill {
+  background-color: var(--press-fill, color-mix(in srgb, currentColor 20%, transparent));
+}
+
+a.card:active,
+a.fill:active,
+.card:active .fill {
+  transition-duration: 60ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.card:active {
+    scale: 0.99;
+  }
+
+  a.fill:active {
+    scale: 0.97;
   }
 }
 

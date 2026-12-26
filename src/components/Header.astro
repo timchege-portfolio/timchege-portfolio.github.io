@@ -70,6 +70,13 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
   nav svg {
     flex: none;
     display: block;
+    transition: translate 160ms ease-out;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .download:hover svg {
+      translate: 0 2px;
+    }
   }
 
   nav .email {

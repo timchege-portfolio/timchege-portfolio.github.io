@@ -3,7 +3,7 @@
 //   solid    dark, 60px tall
 //   outline  bordered, 60px tall
 //   small    bordered, 40px tall, takes the text colour of the card it sits in
-// Hover styles are shared with the header button and live in global.css (.fill).
+// Hover and press styles are shared with the header button and live in global.css (.fill).
 // Without an href it renders a <span>, for use inside a card that is already a link.
 interface Props {
   variant: 'solid' | 'outline' | 'small';
@@ -38,6 +38,7 @@ const Tag = href ? 'a' : 'span';
     color: var(--paper);
     font-weight: 500;
     --hover-fill: color-mix(in srgb, var(--ink) 86%, var(--paper));
+    --press-fill: color-mix(in srgb, var(--ink) 74%, var(--paper));
   }
 
   .outline {
