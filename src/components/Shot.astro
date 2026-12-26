@@ -9,14 +9,16 @@ interface Props {
   ratio: string;
   caption?: string;
   radius?: string;
-  shadow?: 'soft' | 'medium' | 'strong' | 'wide';
+  shadow?: 'soft' | 'medium' | 'strong';
+  /** Width on desktop, when narrower than the full column. */
+  width?: number;
   /** Share of the row when images sit side by side, such as 672 beside 568. */
   grow?: number;
   /** Set for three images in a row. */
   third?: boolean;
 }
-const { src, alt, ratio, caption, radius = 'var(--radius-image)', shadow = 'soft', grow, third } = Astro.props;
-const desktopWidth = third ? 400 : (grow ?? 1280);
+const { src, alt, ratio, caption, radius = 'var(--radius-image)', shadow = 'soft', width, grow, third } = Astro.props;
+const desktopWidth = third ? 400 : (width ?? grow ?? 1280);
 const widths = [...new Set([480, 800, desktopWidth, 1280, desktopWidth * 2])].filter((w) => w <= Math.max(1280, desktopWidth * 2)).sort((a, b) => a - b);
 const sizes = `(min-width: 1440px) ${desktopWidth}px, (min-width: 821px) ${Math.ceil((desktopWidth / 1440) * 100)}vw, 89vw`;
 ---
@@ -48,10 +50,6 @@ const sizes = `(min-width: 1440px) ${desktopWidth}px, (min-width: 821px) ${Math.
 
   .strong {
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.14);
-  }
-
-  .wide {
-    box-shadow: 0 0 28px rgba(0, 0, 0, 0.07);
   }
 
   p {

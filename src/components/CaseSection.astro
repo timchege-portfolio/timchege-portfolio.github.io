@@ -8,19 +8,20 @@ interface Props {
   title: string;
   /** Short lines under the title, such as the disciplines involved. */
   lines?: string[];
-  linesBold?: boolean;
   body?: string;
+  /** Leaves 16px rather than 8px between the title and the body. */
+  spaced?: boolean;
   maxWidth?: string;
 }
-const { title, lines, linesBold, body, maxWidth } = Astro.props;
+const { title, lines, body, spaced, maxWidth } = Astro.props;
 ---
 
 <section class="column">
   <div class="top">
     <IndentedText as="div" maxWidth={maxWidth}>
       <h2 class="heading">{title}</h2>
-      {lines && <p class:list={['body', { bold: linesBold }]}><Lines of={lines} /></p>}
-      {body && <p class="body">{body}</p>}
+      {lines && <p class="body"><Lines of={lines} /></p>}
+      {body && <p class:list={['body', { spaced }]}>{body}</p>}
     </IndentedText>
   </div>
   <slot />
@@ -35,7 +36,7 @@ const { title, lines, linesBold, body, maxWidth } = Astro.props;
     margin-bottom: 40px;
   }
 
-  .bold {
-    font-weight: 600;
+  .spaced {
+    margin-top: 16px;
   }
 </style>

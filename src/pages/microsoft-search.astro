@@ -2,15 +2,24 @@
 import Page from '../layouts/Page.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import CaseHero from '../components/CaseHero.astro';
+import CaseSection from '../components/CaseSection.astro';
 import IndentedText from '../components/IndentedText.astro';
+import ProjectOutcome from '../components/ProjectOutcome.astro';
 import Shot from '../components/Shot.astro';
-import studioImage from '../assets/images/ms-studio.webp';
-import wideImage from '../assets/images/ms-wide.webp';
+import ShotRow from '../components/ShotRow.astro';
+import monitorImage from '../assets/images/se-monitor.webp';
+import homeImage from '../assets/images/se-office-home.png';
+import peopleImage from '../assets/images/se-people.webp';
+import meetingsImage from '../assets/images/se-meetings.webp';
+import seriesImage from '../assets/images/se-meeting-series.webp';
+import gridsImage from '../assets/images/se-grids-spacing.webp';
+import checklistsImage from '../assets/images/se-checklists.webp';
+import searchBoxImage from '../assets/images/se-search-box.webp';
 ---
 
 <Page
   title="Microsoft Search case study | Tim Chege"
-  description="Microsoft Search empowers people to find the information they need by unlocking knowledge and expertise."
+  description="M365 Search empowers people to find the information they need by unlocking knowledge and expertise."
 >
   <CaseHero
     title="Office 365 Search"
@@ -21,30 +30,121 @@ import wideImage from '../assets/images/ms-wide.webp';
     textWidth="round(21.5625%, 4px)"
     servicesGap="clamp(28px, round(28.34cqw, 4px), 408px)"
     image={{
-      src: studioImage,
-      alt: 'Microsoft Search results open in PowerPoint Online on a desktop monitor',
+      src: monitorImage,
+      alt: 'The Office is becoming Microsoft 365 welcome page on a desktop monitor',
       width: 'round(76.25%, 4px)',
-      ratio: '976 / 884',
+      ratio: '976 / 856',
       top: '60px',
     }}
   />
 
   <section class="column summary">
-    <IndentedText class="statement" indent="round(24.375%, 4px)" maxWidth="848px">Microsoft Search empowers people to find the information they need by unlocking knowledge and expertise. Integrated within Microsoft 365, it works across all of an organisation's data and platforms to deliver highly relevant results that meet the users' search intent.</IndentedText>
+    <IndentedText class="statement" indent="round(24.375%, 4px)" maxWidth="848px">M365 Search empowers people to find the information they need by unlocking knowledge and expertise. Integrated within Microsoft 365, it works across all of an organisation's data and platforms to deliver relevant results that meet the users' search intent.</IndentedText>
   </section>
 
-  <section class="column detail">
-    <IndentedText class="body" indent="round(31.25%, 4px)" maxWidth="640px">Collaborating within cross-functional teams, and with partners, to create products that deliver value to users, customers, and our organisation. We utilise user-centred design methods including user research, wireframing, visual design, and usability testing, to meet the users' needs and achieve the product vision for Search within Office 365 products.</IndentedText>
-  </section>
+  <ProjectOutcome
+    problem={[
+      'Search in Office 365 could do more than people realised, because its features and capabilities were hard to discover.',
+    ]}
+    role={[
+      'Worked in a cross-functional team to ship Teaching UI in Search.',
+      'Carried out user research, visual design and usability testing, and built the design system.',
+    ]}
+    result={['Increased the Search Success Rate (SSR), as people discovered and used more of its features.']}
+  />
 
-  <section class="column">
+  <CaseSection
+    title="Office 365 Home"
+    body={'Microsoft redesigned Office 365 homepage as the quickest way into Office 365, with apps, documents and shared activity in one place. The same release included our improved Search capabilities to make it simpler to find documents, apps, people and sites\u00a0within an organisation.'}
+    maxWidth="640px"
+  >
+    <IndentedText as="div" indent="round(23.75%, 4px)">
+      <Shot
+        src={homeImage}
+        alt="The Office.com home page in a browser, with a search box at the top, recommended files and a quick access list"
+        ratio="976 / 700"
+        radius="12px"
+        shadow="medium"
+        width={976}
+        caption="The Office.com home page, with Search at the top"
+      />
+    </IndentedText>
+  </CaseSection>
+
+  <CaseSection
+    title="Files, People, and Meetings"
+    body="People often remember who shared a file, or which meeting it came from, but not where it is. We added a view for each to find the correct file, a colleague, or a meeting by name."
+    maxWidth="640px"
+  >
     <Shot
-      src={wideImage}
-      alt="Three colleagues talking at a desk, with code on the monitors behind them"
-      ratio="1280 / 648"
-      shadow="wide"
+      src={peopleImage}
+      alt="The OneDrive People view filtered by the name Lydia, showing three colleagues and the files they shared"
+      ratio="1280 / 392"
+      radius="12px"
+      shadow="medium"
+      caption="Finding a colleague’s files by name in the People view"
     />
-  </section>
+    <div class="more">
+      <ShotRow>
+        <Shot
+          src={meetingsImage}
+          alt="The OneDrive Meetings view, listing upcoming and past meetings with the files shared in each"
+          ratio="620 / 368"
+          radius="12px"
+          shadow="medium"
+          grow={620}
+          caption="Upcoming and past meetings, with the files shared in each"
+        />
+        <Shot
+          src={seriesImage}
+          alt="A weekly meeting in OneDrive, with its recordings and a list of shared files"
+          ratio="620 / 368"
+          radius="12px"
+          shadow="medium"
+          grow={620}
+          caption="One meeting series, with its recordings and files"
+        />
+      </ShotRow>
+    </div>
+  </CaseSection>
+
+  <CaseSection
+    title="Design System"
+    spaced
+    body="A shared design system helped keep Search consistent across Office 365. Built on Microsoft’s Fluent design system, it covered spacing, typography, colours, icons, structure, accessibility, visual design, content, and reusable components."
+    maxWidth="640px"
+  >
+    <Shot
+      src={gridsImage}
+      alt="Design system sheets showing the box model, a spacing scale, a column grid and spacing measurements on search results"
+      ratio="1280 / 636"
+      radius="12px"
+      shadow="medium"
+      caption="Grid, spacing and layout guidance for the search results page"
+    />
+    <div class="more">
+      <ShotRow>
+        <Shot
+          src={checklistsImage}
+          alt="Checklists for component structure and for accessibility and usability, with examples"
+          ratio="620 / 392"
+          radius="12px"
+          shadow="medium"
+          grow={620}
+          caption="Checklists for component structure and accessibility"
+        />
+        <Shot
+          src={searchBoxImage}
+          alt="A guide to opening the search box with a mouse or a keyboard, with its suggestions list open"
+          ratio="620 / 392"
+          radius="12px"
+          shadow="medium"
+          grow={620}
+          caption="How the search box opens with a mouse or keyboard"
+        />
+      </ShotRow>
+    </div>
+  </CaseSection>
 
   <CaseFooter current="/microsoft-search" top="260px" navGap="120px" />
 </Page>
@@ -54,7 +154,7 @@ import wideImage from '../assets/images/ms-wide.webp';
     padding-top: clamp(64px, round(7.23cqw, 4px), 104px);
   }
 
-  .detail {
-    padding: clamp(48px, round(8.34cqw, 4px), 120px) 0 clamp(64px, round(9.73cqw, 4px), 140px);
+  .more {
+    margin-top: 40px;
   }
 </style>

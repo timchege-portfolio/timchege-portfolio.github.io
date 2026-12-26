@@ -3,7 +3,6 @@ import Page from '../layouts/Page.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import CaseHero from '../components/CaseHero.astro';
 import CaseSection from '../components/CaseSection.astro';
-import Points from '../components/Points.astro';
 import ProjectOutcome from '../components/ProjectOutcome.astro';
 import Shot from '../components/Shot.astro';
 import ShotRow from '../components/ShotRow.astro';
@@ -14,8 +13,6 @@ import askCopilotImage from '../assets/images/ag-ask-copilot.png';
 import finishedImage from '../assets/images/ag-finished.jpg';
 import storeImage from '../assets/images/ag-agent-store.png';
 import overviewImage from '../assets/images/ag-autopilot-overview.png';
-import setupImage from '../assets/images/ag-autopilot-setup.webp';
-import chatImage from '../assets/images/ag-autopilot-chat.webp';
 ---
 
 <Page
@@ -61,8 +58,7 @@ import chatImage from '../assets/images/ag-autopilot-chat.webp';
 
   <CaseSection
     title="Agents on the Taskbar"
-    lines={['Design Leadership', 'UI Design']}
-    linesBold
+    spaced
     body="An agent can take a while to finish a task, so the taskbar became the place to follow its work. A running agent sits beside your open apps, and you can carry on with something else until it needs you. The feature is optional. Researcher in Microsoft 365 Copilot was the first agent to support it, and developers can add their own."
     maxWidth="640px"
   >
@@ -86,19 +82,11 @@ import chatImage from '../assets/images/ag-autopilot-chat.webp';
         caption="Finish: a green tick on the agent’s icon"
       />
     </ShotRow>
-    <Points
-      points={[
-        { icon: 'progress', title: 'In progress', text: 'The agent’s icon joins the taskbar. Hover over it to see each step.' },
-        { icon: 'attention', title: 'Needs attention', text: 'A yellow badge shows that the agent is waiting for you.' },
-        { icon: 'complete', title: 'Complete', text: 'A green tick and a notification tell you the result is ready.' },
-      ]}
-    />
   </CaseSection>
 
   <CaseSection
     title="Agent Store"
-    lines={['Prototyping', 'Product Design']}
-    linesBold
+    spaced
     body="The Agent Store opened in Microsoft 365 Copilot in May 2025 with more than 70 agents from Microsoft, partners and customers. Working prototypes explored how people browse agents, understand what each one does, and add the right one. The store has since become part of the Plugins page, where agents sit alongside skills and connectors."
     maxWidth="640px"
   >
@@ -114,8 +102,7 @@ import chatImage from '../assets/images/ag-autopilot-chat.webp';
 
   <CaseSection
     title="Autopilots"
-    lines={['Prototyping', 'AI Agents']}
-    linesBold
+    spaced
     body="Autopilot is a personal agent for work that runs over days or weeks. Give it a name, a role and a goal, and it follows up on conversations, runs regular tasks and prepares what’s next, even while you’re away. The prototypes covered how people acquire one."
     maxWidth="640px"
   >
@@ -127,42 +114,7 @@ import chatImage from '../assets/images/ag-autopilot-chat.webp';
       shadow="strong"
       caption="Autopilot’s overview in the Copilot app"
     />
-    <div class="more">
-      <ShotRow>
-        <Shot
-          src={setupImage}
-          alt="A setup card titled Your new assistant, with a purple character and a name field"
-          ratio="576 / 432"
-          radius="32px"
-          shadow="strong"
-          grow={576}
-          caption="Setup: give the Autopilot a look and a name"
-        />
-        <Shot
-          src={chatImage}
-          alt="A chat with an Autopilot called Evo, which has rearranged meetings in the calendar"
-          ratio="664 / 432"
-          radius="32px"
-          shadow="strong"
-          grow={664}
-          caption="Everyday use: ask for an update, or hand over a task"
-        />
-      </ShotRow>
-    </div>
-    <Points
-      points={[
-        { title: 'Its own identity', text: 'Colleagues can work with it too, by email or by mentioning it in Teams.' },
-        { title: 'Ready with context', text: 'It starts by reading the last 30 days of your email, meetings, chats and files, without changing anything.' },
-        { title: 'Under your control', text: 'You set the goal and the limits, and approve important actions. Admins manage its access.' },
-      ]}
-    />
   </CaseSection>
 
   <CaseFooter current="/microsoft-ai-agents" top="200px" />
 </Page>
-
-<style>
-  .more {
-    margin-top: 40px;
-  }
-</style>

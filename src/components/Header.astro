@@ -10,7 +10,8 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
     <a href="/" aria-label="Tim Chege, home"><Logo color="#FF8C66" /></a>
     <nav aria-label="Main">
       <a href="/" class="link projects" aria-current={isHome ? 'page' : undefined}>Projects</a>
-      <a href={links.resume} class="link resume">Résumé</a>
+      <a href={links.resume} class="link download">Brief Résumé<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13.5h10" /></svg></a>
+      <a href={links.fullCv} class="link download cv">Full CV<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13.5h10" /></svg></a>
       <a href={links.email} class="link email">Email me</a>
     </nav>
   </div>
@@ -57,8 +58,18 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
     color: var(--ink-muted);
   }
 
-  nav .resume {
+  nav .download {
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  nav .cv {
     padding-right: 32px;
+  }
+
+  nav svg {
+    flex: none;
+    display: block;
   }
 
   nav .email {
@@ -72,18 +83,41 @@ const isHome = cleanPath(Astro.url.pathname) === '/';
     }
   }
 
+  @container page (max-width: 760px) {
+    nav {
+      gap: 8px;
+    }
+
+    nav a:is(.projects, .download, .email) {
+      padding: 0 8px;
+    }
+  }
+
+  /* On phones "Email me" sits beside the logo and the other links go below. */
   @container page (max-width: 620px) {
     header {
       background: var(--paper);
     }
 
     .bar {
-      padding: 16px 0;
-      gap: 8px;
+      position: relative;
+      padding: 16px 0 8px;
+      gap: 0;
     }
 
-    nav a:is(.projects, .resume, .email) {
-      padding: 0 8px;
+    nav {
+      width: 100%;
+      gap: clamp(8px, round(down, 10cqw - 24px, 4px), 20px);
+    }
+
+    nav a:is(.projects, .download) {
+      padding: 0;
+    }
+
+    nav .email {
+      position: absolute;
+      top: 16px;
+      right: 0;
     }
   }
 </style>
