@@ -14,7 +14,7 @@ interface Props {
   company: string;
   years: string;
   services: string[];
-  tone: 'plum' | 'sky' | 'peach' | 'teal';
+  tone: 'night' | 'sky' | 'peach' | 'teal';
   layout: 'side' | 'bleed';
   image: { src: ImageMetadata; alt: string; ratio?: string };
 }
@@ -53,8 +53,8 @@ const side = layout === 'side';
     box-shadow: var(--shadow-card);
   }
 
-  .plum {
-    background: var(--bg-plum);
+  .night {
+    background: var(--bg-night);
     color: var(--paper-warm);
     --button-color: var(--paper-warm);
   }
@@ -114,8 +114,8 @@ const side = layout === 'side';
     mask-image: var(--fade);
   }
 
-  .plum .bleed {
-    --fade: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.12) 5%, rgba(0, 0, 0, 0.4) 12%, rgba(0, 0, 0, 0.78) 21%, #000000 32%);
+  .night .bleed {
+    --fade: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.04) 6%, rgba(0, 0, 0, 0.16) 13%, rgba(0, 0, 0, 0.38) 22%, rgba(0, 0, 0, 0.64) 31%, rgba(0, 0, 0, 0.86) 40%, #000000 50%);
     top: -72px;
     width: 1036px;
     height: 672px;
@@ -135,12 +135,12 @@ const side = layout === 'side';
       width: round(50%, 4px);
     }
 
-    .plum .bleed,
+    .night .bleed,
     .sky .bleed {
       width: round(60%, 4px);
     }
 
-    .plum .bleed {
+    .night .bleed {
       object-position: 47% bottom;
     }
   }
@@ -168,7 +168,7 @@ const side = layout === 'side';
       margin: 32px 24px -28px;
     }
 
-    .plum .bleed,
+    .night .bleed,
     .sky .bleed {
       --fade: linear-gradient(180deg, transparent 0%, #000000 45%);
       position: static;

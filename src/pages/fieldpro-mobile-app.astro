@@ -4,6 +4,7 @@ import Page from '../layouts/Page.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import CaseHero from '../components/CaseHero.astro';
 import CaseSection from '../components/CaseSection.astro';
+import ProjectOutcome from '../components/ProjectOutcome.astro';
 import Shot from '../components/Shot.astro';
 import Stat from '../components/Stat.astro';
 import StatIntro from '../components/StatIntro.astro';
@@ -55,10 +56,30 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
     gap="clamp(40px, round(8.334cqw, 4px), 120px)"
     statsWidth="min(300px, round(20.834cqw, 4px))"
   >
-    <Stat value="196%" label="MRR Growth over 1 year" size="clamp(88px, 8.334cqw, 120px)" loose />
+    <Stat value="196%" label="MRR growth over 1 year" size="clamp(88px, 8.334cqw, 120px)" loose />
   </StatIntro>
 
-  <CaseSection title="User Research" lines={['Interviews & Observation', 'Synthesis & Analysis']}>
+  <ProjectOutcome
+    problem={[
+      'Field sales ran on paper orders, spreadsheets, and phone calls, so managers often saw results too late to act on them.',
+      'Field data was slow to pull together and hard to understand.',
+    ]}
+    role={[
+      'Led a team of 2 designers to design the FieldPro app, from user research and wireframes to the UI and design system.',
+      'Built prototypes and tested them with users in the field.',
+    ]}
+    result={[
+      'Monthly recurring revenue (MRR) grew by 196% over 1 year.',
+      'Companies such as Nestlé and Total use FieldPro to manage their field teams. By 2026, it had over 15,000 active field users in more than 30 countries.',
+    ]}
+  />
+
+  <CaseSection
+    title="User Research"
+    maxWidth="640px"
+    spaced
+    body="Interviewed and observed merchandisers, sales reps, and managers at work, then turned the findings into personas. Reps planned routes on paper, merchandisers struggled to capture their location inside shops, and managers wanted dashboards that were easier to read."
+  >
     <Shot
       src={personasImage}
       alt="Persona sheets for FieldPro users, each with a photo, frustrations, motivations and needs"
@@ -67,7 +88,12 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
     />
   </CaseSection>
 
-  <CaseSection title="Information Architecture" lines={['User Flows', 'Wireframes']}>
+  <CaseSection
+    title="Information Architecture"
+    maxWidth="640px"
+    spaced
+    body="User flows mapped a visit for each role. For a merchandiser, that meant checking in, counting stock, photographing shelves, and checking out. For a sales rep, it meant choosing products and recording a sale. Wireframes then worked through the details, such as saving work offline and syncing it later."
+  >
     <div class="split">
       <Image
         class="flows"
@@ -88,11 +114,21 @@ const scaled = (vw: number, width: number) => `${Math.ceil((vw * width) / 100)}v
     </div>
   </CaseSection>
 
-  <CaseSection title="UI Design" lines={['Screens', 'Design System']}>
+  <CaseSection
+    title="UI Design"
+    maxWidth="640px"
+    spaced
+    body="The app brought a rep’s day into one place. Reps could see nearby customers, check in, and follow a workflow step by step to take orders, check stock, and photograph shelves. Progress markers showed what was done and what came next, and a design system kept every screen consistent."
+  >
     <Shot src={screensImage} alt="FieldPro app screens and design system" ratio="1280 / 648" />
   </CaseSection>
 
-  <CaseSection title="Usability Testing" lines={['Prototyping', 'User Testing']}>
+  <CaseSection
+    title="Usability Testing"
+    maxWidth="640px"
+    spaced
+    body="Built prototypes to test in the field, on shop floors, and at counters, with people who would use the app. Sessions covered everyday tasks, such as finding a customer, looking back at past visits, and submitting a stock check."
+  >
     <div class="testing">
       {
         testing.map(({ src, alt, width, left, top }) => (

@@ -9,15 +9,18 @@ export const links = {
   // name, so links people already have keep working.
   resume: '/tim-chege-resume.pdf',
   fullCv: '/tim-chege-full-cv.pdf',
+  // The names people see when the two files download.
+  resumeName: 'Tim_Chege_Senior_AI_Product_Designer_1_Pager_Resume_Dec_2026.pdf',
+  fullCvName: 'Tim_Chege_Senior_AI_Product_Designer_Full_CV_Dec_2026.pdf',
   microsoft: 'https://microsoft.design',
   optimetriks: 'https://fieldproapp.com',
   honePd: 'https://honepd.com',
-  industrialDesign: 'https://drive.google.com/file/d/1q0KF0kQzJtI1CfebJN4cA3iVanqCTsvG/view?usp=sharing',
+  industrialDesign: 'https://drive.google.com/uc?export=download&id=1q0KF0kQzJtI1CfebJN4cA3iVanqCTsvG',
 };
 
 export const projects = [
   {
-    name: 'Microsoft AI Agents and Autopilots',
+    name: 'Copilot Agents and Autopilots',
     href: '/microsoft-ai-agents',
     share: { file: 'ag-researcher.jpg', alt: 'The Researcher agent showing its progress above the Windows 11 taskbar' },
   },

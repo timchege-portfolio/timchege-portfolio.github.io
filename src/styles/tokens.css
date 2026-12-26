@@ -11,7 +11,7 @@
   --pink: #ff66a6;
 
   /* Card and panel backgrounds */
-  --bg-plum: linear-gradient(90deg, #4f2537 0%, #4f2537 30%, #3e2790 60%, #3e2790 100%);
+  --bg-night: radial-gradient(60% 90% at 0% 0%, rgba(0, 128, 128, 0.42) 0%, rgba(0, 128, 128, 0) 100%), radial-gradient(56% 80% at 8% 112%, rgba(214, 128, 40, 0.4) 0%, rgba(214, 128, 40, 0) 100%), #08072a;
   --bg-sky: linear-gradient(90deg, rgba(183, 228, 247, 0.55) 0%, rgba(183, 228, 247, 0.45) 22%, rgba(183, 228, 247, 0.18) 38%, rgba(183, 228, 247, 0) 55%);
   --bg-sky-stacked: linear-gradient(100deg, rgba(183, 228, 247, 0.55) 0%, rgba(183, 228, 247, 0.45) 45%, rgba(183, 228, 247, 0.25) 100%);
   --bg-peach: radial-gradient(100% 330.489% at 100% 100%, #ff8c6600 0%, #ff8c6640 77%, #ff8c6680 100%);
