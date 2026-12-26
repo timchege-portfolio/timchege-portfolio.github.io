@@ -1,5 +1,6 @@
-// Shared links and the project list. The project order here drives the footer
-// and the previous/next buttons on every case study.
+// Shared links and the project list. The project order here drives the footer,
+// the previous/next buttons on every case study, and the sitemap.
+// `share` is the image in src/assets/images/ shown when a project's link is shared.
 
 export const links = {
   email: 'mailto:timchege3@gmail.com',
@@ -15,12 +16,36 @@ export const links = {
 };
 
 export const projects = [
-  { name: 'Microsoft AI Agents and Autopilots', href: '/microsoft-ai-agents' },
-  { name: 'Microsoft 365 Companions', href: '/microsoft-365-companions' },
-  { name: 'Office 365 Search', href: '/microsoft-search' },
-  { name: 'FieldPro App', href: '/fieldpro-mobile-app' },
-  { name: 'FieldPro Digital Marketing', href: '/fieldpro-digital-marketing' },
-  { name: 'Wowzi Digital Marketing', href: '/wowzi-digital-marketing' },
+  {
+    name: 'Microsoft AI Agents and Autopilots',
+    href: '/microsoft-ai-agents',
+    share: { file: 'ag-researcher.jpg', alt: 'The Researcher agent showing its progress above the Windows 11 taskbar' },
+  },
+  {
+    name: 'Microsoft 365 Companions',
+    href: '/microsoft-365-companions',
+    share: { file: 'co-desktop.jpg', alt: 'The People, Files and Calendar companions open side by side on a Windows 11 desktop' },
+  },
+  {
+    name: 'Office 365 Search',
+    href: '/microsoft-search',
+    share: { file: 'se-monitor.webp', alt: 'The Office is becoming Microsoft 365 welcome page on a desktop monitor' },
+  },
+  {
+    name: 'FieldPro App',
+    href: '/fieldpro-mobile-app',
+    share: { file: 'app-phones.webp', alt: 'Three phones showing the FieldPro customers, workflows and stock check screens' },
+  },
+  {
+    name: 'FieldPro Digital Marketing',
+    href: '/fieldpro-digital-marketing',
+    share: { file: 'fp-macbook.webp', alt: 'FieldPro marketing website on a laptop' },
+  },
+  {
+    name: 'Wowzi Digital Marketing',
+    href: '/wowzi-digital-marketing',
+    share: { file: 'wz-macbook.webp', alt: 'Wowzi marketing website on a laptop' },
+  },
 ] as const;
 
 export type ProjectHref = (typeof projects)[number]['href'];

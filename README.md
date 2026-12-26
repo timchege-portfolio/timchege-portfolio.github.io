@@ -49,6 +49,9 @@ SITE_URL=https://your-address.com npm run build
 | Colours, widths, corner sizes | `src/styles/tokens.css` |
 | Header, footer, cards, buttons, case study parts | `src/components/` |
 | Page titles, descriptions, social tags | top of each page file, and `src/layouts/Page.astro` |
+| Facts about Tim for search engines (job title, skills, education) | `src/data/schema.ts` |
+| Picture shown when a project's link is shared | `share` in `src/data/site.ts` |
+| Sitemap and robots file | `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts` |
 | Images | `src/assets/images/` |
 | Résumé and full CV | `public/tim-chege-resume.pdf` and `public/tim-chege-full-cv.pdf`. Replace the file, keep the name |
 

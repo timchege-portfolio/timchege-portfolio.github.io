@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { cleanPath } from '../data/site';
+import { caseStudySchema, homeSchema } from '../data/schema';
+import { cleanPath, projects } from '../data/site';
 
 interface Props {
   title: string;
@@ -11,9 +12,18 @@ interface Props {
 }
 const { title, description, type = 'article' } = Astro.props;
 
-// Both are absolute once SITE_URL is set (see astro.config.mjs).
-const canonical = Astro.site && new URL(cleanPath(Astro.url.pathname), Astro.site).href;
-const socialImage = Astro.site ? new URL('/social-card.png', Astro.site).href : '/social-card.png';
+// Every address here is absolute once SITE_URL is set (see astro.config.mjs).
+const path = cleanPath(Astro.url.pathname);
+const canonical = Astro.site && new URL(path, Astro.site).href;
+
+// Case studies share their own lead image. Home shares the general card.
+const project = projects.find(({ href }) => href === path);
+const sharePath = project ? `/share${path}.jpg` : '/social-card.png';
+const shareImage = Astro.site ? new URL(sharePath, Astro.site).href : sharePath;
+const shareAlt = project?.share.alt ?? 'Tim Chege. AI expert creating valuable products that meet user needs and deliver business goals.';
+
+const page = canonical && { url: canonical, title, description, image: shareImage };
+const schema = page && (project ? caseStudySchema(page) : homeSchema(page));
 ---
 
 <!doctype html>
@@ -23,6 +33,8 @@ const socialImage = Astro.site ? new URL('/social-card.png', Astro.site).href : 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Tim Chege" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -35,11 +47,12 @@ const socialImage = Astro.site ? new URL('/social-card.png', Astro.site).href : 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={socialImage} />
+    <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tim Chege. AI expert creating valuable products that meet user needs and deliver business goals." />
+    <meta property="og:image:alt" content={shareAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={schema} />}
   </head>
   {/* The empty handler lets iPhones show the press styles in global.css. */}
   <body ontouchstart="">
