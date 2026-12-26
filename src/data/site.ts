@@ -8,6 +8,8 @@ export const links = {
   // name, so links people already have keep working.
   resume: '/tim-chege-resume.pdf',
   fullCv: '/tim-chege-full-cv.pdf',
+  optimetriks: 'https://fieldproapp.com',
+  honePd: 'https://honepd.com',
   industrialDesign: 'https://drive.google.com/file/d/1q0KF0kQzJtI1CfebJN4cA3iVanqCTsvG/view?usp=sharing',
 };
 
