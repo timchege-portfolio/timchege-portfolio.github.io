@@ -205,14 +205,12 @@ const certifications = [
     box-sizing: border-box;
     margin: 0 auto;
     /* The space below makes the intro 600px tall at 1440px, as designed, and
-       shrinks with the screen so the first project comes up sooner. It shrinks
-       faster down to 1024px, then more gently. */
-    padding: clamp(48px, round(10cqw, 4px), 120px) 0
-      clamp(64px, round(max(15.84cqw, 30cqw - 144px), 4px), 288px);
+       shrinks with the screen so the first project comes up sooner. */
+    padding: clamp(48px, round(10cqw, 4px), 120px) 0 clamp(64px, round(15.84cqw, 4px), 228px);
   }
 
   h1 {
-    max-width: 1200px;
+    max-width: 960px;
     font-size: clamp(34px, 3.3334cqw, 48px);
     line-height: round(1.25em, 4px);
     letter-spacing: -0.01em;
