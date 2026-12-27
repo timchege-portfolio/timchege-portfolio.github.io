@@ -35,6 +35,8 @@ const schema = page && (project ? caseStudySchema(page) : homeSchema(page));
     <meta name="description" content={description} />
     <meta name="author" content="Tim Chege" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    {/* Proves to Google Search Console that the site is Tim's. Removing it undoes that. */}
+    {path === '/' && <meta name="google-site-verification" content="eZT3ukp-5fcihHT4ZlAJ7CnvMfTAH_bdCWeV6DHx5_Y" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
