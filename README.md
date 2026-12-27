@@ -53,7 +53,7 @@ SITE_URL=https://your-address.com npm run build
 | Picture shown when a project's link is shared | `share` in `src/data/site.ts` |
 | Sitemap and robots file | `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts` |
 | Images | `src/assets/images/` |
-| Résumé and full CV | `public/tim-chege-resume.pdf` and `public/tim-chege-full-cv.pdf`. Replace the file, keep the name |
+| Résumé and full CV | Google Drive, linked from `src/data/site.ts`. The copies in `public/` only keep older links working |
 
 The previous/next buttons and the footer list both follow the project order in `src/data/site.ts`.
 

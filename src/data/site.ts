@@ -5,13 +5,10 @@
 export const links = {
   email: 'mailto:timchege3@gmail.com',
   linkedin: 'https://linkedin.com/in/timchege',
-  // These two files are in public/. To update one, replace the file and keep its
-  // name, so links people already have keep working.
-  resume: '/tim-chege-resume.pdf',
-  fullCv: '/tim-chege-full-cv.pdf',
-  // The names people see when the two files download.
-  resumeName: 'Tim_Chege_Senior_AI_Product_Designer_1_Pager_Resume_Dec_2026.pdf',
-  fullCvName: 'Tim_Chege_Senior_AI_Product_Designer_Full_CV_Dec_2026.pdf',
+  // The PDFs are on Google Drive because Drive tells browsers to save the file.
+  // GitHub Pages can't do that, so phones open a PDF that is hosted there.
+  resume: 'https://drive.google.com/uc?export=download&id=1UEXrJLcvGzw2sFKL5qislkcX7kQgc9RI',
+  fullCv: 'https://drive.google.com/uc?export=download&id=1QH2K5JrcVEt97od3snPTL8rURIDKzgn0',
   microsoft: 'https://microsoft.design',
   optimetriks: 'https://fieldproapp.com',
   honePd: 'https://honepd.com',
