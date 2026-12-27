@@ -20,7 +20,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 const project = projects.find(({ href }) => href === path);
 const sharePath = project ? `/share${path}.jpg` : '/social-card.png';
 const shareImage = Astro.site ? new URL(sharePath, Astro.site).href : sharePath;
-const shareAlt = project?.share.alt ?? 'Tim Chege. AI expert creating valuable products that meet user needs and deliver business goals.';
+const shareAlt = project?.share.alt ?? 'Tim Chege. AI design expert creating valuable products that meet user needs and deliver business goals.';
 
 const page = canonical && { url: canonical, title, description, image: shareImage };
 const schema = page && (project ? caseStudySchema(page) : homeSchema(page));

@@ -22,7 +22,7 @@ const person = (url: string) => ({
   name: 'Tim Chege',
   url: ids(url).home,
   jobTitle: 'Senior AI Product Designer',
-  description: 'AI expert creating valuable products that meet user needs and deliver business goals.',
+  description: 'AI design expert creating valuable products that meet user needs and deliver business goals.',
   sameAs: [links.linkedin],
   knowsAbout: [
     'Product design',
