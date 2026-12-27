@@ -66,4 +66,18 @@ import { links, projects } from '../data/site';
     font-size: 12px;
     line-height: 16px;
   }
+
+  /* On phones the footer is two columns, so Projects starts on the same line as
+     Contacts. The second column keeps its names on one line; the first gives way. */
+  @container page (max-width: 620px) {
+    .inner {
+      display: grid;
+      grid-template-columns: minmax(96px, 152px) max-content;
+      gap: 40px clamp(12px, 100cqw - 380px, 32px);
+    }
+
+    .group {
+      min-width: 0;
+    }
+  }
 </style>
